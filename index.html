@@ -93,12 +93,24 @@
     ::-webkit-scrollbar-track { background: #F7F5F0; }
     ::-webkit-scrollbar-thumb { background: #D4CEC3; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #B07460; }
+
+    /* Smooth Real-Time Ring Finish Color Transition */
+    .ring-color-target {
+      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, transform 0.5s ease;
+      will-change: filter;
+    }
   </style>
 </head>
 <body class="bg-ivory text-charcoal font-sans selection:bg-rosegold-200 selection:text-charcoal">
 
-  <!-- ==================== STICKY MINIMALIST HEADER (TRYHALORING STYLE) ==================== -->
-  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-xl border-b border-stoneBorder">
+  <!-- ==================== TOP SALE EXTENSION ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-charcoal text-ivory text-center px-4 py-2.5 text-xs sm:text-[13px] border-b border-white/10">
+    <span class="font-semibold text-rosegold-300">We extended our sale:</span>
+    <span class="text-stone-200 ml-1">Free charging case & AuraCare+ lifetime warranty end Monday, Nov 30 at 11:59 PM CT. After that, they're paid add-ons again.</span>
+  </div>
+
+  <!-- ==================== STICKY MINIMALIST HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/92 backdrop-blur-xl border-b border-stoneBorder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- Brand Wordmark -->
       <a href="#top" class="flex items-center gap-2.5 group">
@@ -108,20 +120,19 @@
         <span class="font-semibold text-sm sm:text-base tracking-[0.18em] text-charcoal uppercase">AMOVAN AURA</span>
       </a>
 
-      <!-- Center Navigation -->
+      <!-- Center Navigation (Matching Kit Checkout Page) -->
       <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-muted">
-        <a href="#wellness" class="hover:text-charcoal transition-colors">AMOVAN AURA</a>
-        <a href="#readings" class="hover:text-charcoal transition-colors">Readings</a>
-        <a href="#technology" class="hover:text-charcoal transition-colors">Technology</a>
-        <a href="#app" class="hover:text-charcoal transition-colors">The App</a>
-        <a href="#finishes" class="hover:text-charcoal transition-colors">Finishes</a>
-        <a href="#sizing" class="hover:text-charcoal transition-colors">Sizing Guide</a>
+        <a href="#kit-hero" class="hover:text-charcoal transition-colors">Black Friday Kit</a>
+        <a href="#choose-ring" class="hover:text-charcoal transition-colors">Choose Your Ring</a>
+        <a href="#auracare" class="hover:text-charcoal transition-colors">AuraCare+ Warranty</a>
+        <a href="#sleep-score" class="hover:text-charcoal transition-colors">Sleep & Health</a>
+        <a href="#reviews" class="hover:text-charcoal transition-colors">Reviews</a>
       </nav>
 
       <!-- Right Actions: Cart -->
       <div class="flex items-center gap-3">
-        <a href="#finishes" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-charcoal text-ivory text-xs font-medium hover:bg-charcoalSoft transition">
-          Shop AURA
+        <a href="#choose-ring" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-charcoal text-ivory text-xs font-medium hover:bg-charcoalSoft transition">
+          Claim My Kit
         </a>
         <button id="openCartBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-stoneBorder bg-white hover:border-charcoal/30 text-xs font-medium text-charcoal transition cursor-pointer" aria-label="Open Cart">
           <span>Cart</span>
@@ -131,75 +142,144 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION (HALO EDITORIAL LIGHT AESTHETIC) ==================== -->
-  <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+  <!-- ==================== HERO: BLACK FRIDAY KIT OFFER + LIVE COLOR-CHANGING RING ==================== -->
+  <section id="kit-hero" class="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-        <!-- Left Editorial Copy -->
-        <div class="lg:col-span-6 text-center lg:text-left space-y-6 order-2 lg:order-1">
-          <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-rosegold-600 uppercase">
-            <span>AMOVAN AURA MATT</span>
-            <span>·</span>
-            <span>PREMIUM ROSE GOLD</span>
+        <!-- Left: Black Friday Bonus, Kit Value Breakdown & Live Countdown -->
+        <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosegold-100 border border-rosegold-200 text-[11px] font-semibold tracking-[0.16em] text-rosegold-600 uppercase">
+            <span class="w-2 h-2 rounded-full bg-rosegold-500 animate-pulse"></span>
+            <span>Your Black Friday Bonus</span>
           </div>
 
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[74px] font-normal tracking-tight text-charcoal leading-[0.98]">
-            AMOVAN <span class="italic text-rosegold-500">AURA</span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-tight text-charcoal leading-[1.04]">
+            You've been selected for a <span class="italic text-rosegold-500">free charging case</span> and lifetime warranty.
           </h1>
 
-          <p class="text-lg sm:text-xl text-muted max-w-lg mx-auto lg:mx-0 font-light leading-relaxed">
-            Every metric that matters without the subscription. Sleek matte rose gold, 2.2g featherlight, and built for 24/7 health & women’s wellness.
+          <p class="text-base sm:text-lg text-muted font-light leading-relaxed">
+            Get the 1-hour fast charging case, home sizing kit, and <strong>AuraCare+ lifetime warranty</strong> free with your <strong>AMOVAN AURA</strong> Smart Ring: <strong>$155 of value for $69.99</strong>, and no monthly subscription.
           </p>
 
-          <!-- Primary & Secondary Pill CTAs -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
-            <a href="#finishes" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-charcoal text-ivory hover:bg-charcoalSoft text-sm font-medium tracking-wide transition text-center shadow-lg shadow-charcoal/10">
-              Shop AMOVAN AURA
-            </a>
-            <a href="#wellness" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white border border-stoneBorder hover:border-charcoal/40 text-charcoal text-sm font-medium tracking-wide transition text-center">
-              Explore finishes
-            </a>
+          <!-- "What's in your kit" Value Card (Exact tryhaloring.com Black Friday Kit structure) -->
+          <div class="rounded-3xl bg-white border border-stoneBorder p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b border-stoneBorder">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal">What's in your kit</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">Save $85 · 55% off</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-charcoal font-medium">AMOVAN AURA Smart Ring (any finish)</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-muted line-through">$102.00</span>
+                  <span class="font-semibold text-charcoal">$69.99</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-muted">Premium 1-Hour Fast Charging Case</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-muted line-through">$19.00</span>
+                  <span class="font-semibold text-emerald-700">Free</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-muted">AuraCare+ Lifetime Warranty</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-muted line-through">$24.00</span>
+                  <span class="font-semibold text-emerald-700">Free</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-muted">Home Ring Sizing Kit (US 6–13)</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-muted line-through">$10.00</span>
+                  <span class="font-semibold text-emerald-700">Free</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-stoneBorder">
+              <span class="text-sm font-semibold text-charcoal">Your price today</span>
+              <div class="flex items-baseline gap-2">
+                <span class="text-sm text-muted line-through">$155.00</span>
+                <span class="font-serif text-3xl font-semibold text-charcoal">$69.99</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Verified Reviews Line -->
-          <div class="flex items-center justify-center lg:justify-start gap-2.5 pt-2 text-xs sm:text-sm text-muted">
-            <span class="text-rosegold-500 tracking-tight text-sm">★★★★★</span>
-            <span class="font-semibold text-charcoal">4.9</span>
-            <span>·</span>
-            <span>2,847 reviews</span>
-            <span>·</span>
-            <span>Free sizing kit included</span>
+          <!-- Live Sale Countdown Box -->
+          <div class="rounded-2xl bg-stoneSoft border border-stoneBorder px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Offer ends in</div>
+              <div class="text-xs text-muted mt-0.5">Ends Monday at 11:59 PM CT</div>
+            </div>
+            <div class="flex items-center gap-2 text-center" aria-label="Countdown timer">
+              <div class="bg-white border border-stoneBorder rounded-xl px-3 py-1.5 min-w-[54px]">
+                <div id="cdDays" class="text-base font-bold text-charcoal leading-none">02</div>
+                <div class="text-[10px] text-muted uppercase mt-0.5">days</div>
+              </div>
+              <span class="font-bold text-muted">:</span>
+              <div class="bg-white border border-stoneBorder rounded-xl px-3 py-1.5 min-w-[54px]">
+                <div id="cdHours" class="text-base font-bold text-charcoal leading-none">14</div>
+                <div class="text-[10px] text-muted uppercase mt-0.5">hrs</div>
+              </div>
+              <span class="font-bold text-muted">:</span>
+              <div class="bg-white border border-stoneBorder rounded-xl px-3 py-1.5 min-w-[54px]">
+                <div id="cdMins" class="text-base font-bold text-charcoal leading-none">48</div>
+                <div class="text-[10px] text-muted uppercase mt-0.5">min</div>
+              </div>
+              <span class="font-bold text-muted">:</span>
+              <div class="bg-white border border-stoneBorder rounded-xl px-3 py-1.5 min-w-[54px]">
+                <div id="cdSecs" class="text-base font-bold text-charcoal leading-none">32</div>
+                <div class="text-[10px] text-muted uppercase mt-0.5">sec</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA + Verified Review Line -->
+          <div class="space-y-3">
+            <a href="#choose-ring" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-charcoal text-ivory hover:bg-charcoalSoft text-sm font-medium tracking-wide transition shadow-lg shadow-charcoal/10">
+              <span>Claim my kit — $69.99</span>
+              <span>↓</span>
+            </a>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-muted">
+              <span class="text-rosegold-500">★★★★★</span>
+              <span class="font-semibold text-charcoal">4.9 · 2,847 reviews</span>
+              <span>·</span>
+              <span>30-night risk-free trial</span>
+              <span>·</span>
+              <span>Free first size exchange</span>
+            </div>
           </div>
         </div>
 
-        <!-- Right Interactive 3-Photo Ring Showcase + Floating Biometric Pills -->
-        <div class="lg:col-span-6 order-1 lg:order-2">
+        <!-- Right: Interactive 3-Photo Ring Showcase with Live Color Preview Swatches -->
+        <div class="lg:col-span-6 order-1 lg:order-2 lg:sticky lg:top-24">
           <div class="relative bg-white rounded-[2rem] p-4 sm:p-5 border border-stoneBorder shadow-2xl shadow-charcoal/5">
             <!-- Main Photo Frame -->
             <div class="relative group rounded-[1.5rem] overflow-hidden bg-stoneSoft aspect-square flex items-center justify-center">
               <img
                 id="productPhotoImg"
                 src="https://i.ibb.co.com/bjXVjGzw/one.jpg"
-                alt="AMOVAN AURA Matt Smart Ring in Rose Gold"
-                class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.03]"
+                alt="AMOVAN AURA Matt Smart Ring in Matte Rose Gold"
+                class="ring-color-target w-full h-full object-cover group-hover:scale-[1.03]"
                 onerror="this.src='https://placehold.co/800x800/EFECE5/161412?text=AMOVAN+AURA';"
               />
 
-              <!-- Floating Halo-Style Biometric Pills -->
-              <div class="hidden sm:flex flex-col gap-2 absolute top-4 left-4 z-10 pointer-events-none">
-                <div class="telemetry-pill px-3.5 py-2 rounded-2xl flex items-baseline gap-2">
-                  <span class="text-sm font-semibold text-charcoal">7h 42m</span>
-                  <span class="text-[11px] text-muted">asleep</span>
-                </div>
-                <div class="telemetry-pill px-3.5 py-2 rounded-2xl flex items-baseline gap-2">
-                  <span class="text-sm font-semibold text-charcoal">56 bpm</span>
-                  <span class="text-[11px] text-muted">resting</span>
-                </div>
-                <div class="telemetry-pill px-3.5 py-2 rounded-2xl flex items-baseline gap-2">
-                  <span class="text-sm font-semibold text-charcoal">98%</span>
-                  <span class="text-[11px] text-muted">SpO2</span>
-                </div>
+              <!-- Subtle Color Tint Rim Layer (Enhances realistic finish change) -->
+              <div id="heroTintOverlay" class="pointer-events-none absolute inset-0 transition-all duration-500 mix-blend-color opacity-0"></div>
+
+              <!-- Live Active Finish Badge (Top Left) -->
+              <div class="telemetry-pill absolute top-4 left-4 z-10 px-3.5 py-2 rounded-full flex items-center gap-2">
+                <span id="heroColorDot" class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-rosegold-200 via-rosegold-400 to-rosegold-600 border border-black/10"></span>
+                <span id="heroColorLabel" class="text-xs font-semibold text-charcoal">Matte Rose Gold</span>
+              </div>
+
+              <!-- Free Kit Value Pill (Bottom Left) -->
+              <div class="telemetry-pill absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-full text-[11px] font-medium text-charcoal">
+                Free case + free warranty · $155 value
               </div>
 
               <!-- Prev / Next Arrows -->
@@ -216,601 +296,530 @@
               </span>
             </div>
 
+            <!-- Quick Interactive Finish Preview Bar Right Below Main Photo -->
+            <div class="mt-4 pt-3 border-t border-stoneBorder flex flex-wrap items-center justify-between gap-3">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-muted">Preview finish:</span>
+              <div class="flex items-center gap-2" id="heroQuickSwatches">
+                <button type="button" data-color="Matte Rose Gold" title="Matte Rose Gold" class="hero-swatch w-7 h-7 rounded-full bg-gradient-to-br from-rosegold-200 via-rosegold-400 to-rosegold-600 ring-2 ring-charcoal ring-offset-2 transition cursor-pointer"></button>
+                <button type="button" data-color="Matte Gold" title="Matte Gold" class="hero-swatch w-7 h-7 rounded-full bg-gradient-to-br from-amber-200 via-yellow-500 to-amber-700 border border-stoneBorder hover:scale-110 transition cursor-pointer"></button>
+                <button type="button" data-color="Titanium Silver" title="Titanium Silver" class="hero-swatch w-7 h-7 rounded-full bg-gradient-to-br from-slate-100 via-slate-300 to-slate-500 border border-stoneBorder hover:scale-110 transition cursor-pointer"></button>
+                <button type="button" data-color="Matte Black" title="Matte Black" class="hero-swatch w-7 h-7 rounded-full bg-gradient-to-br from-stone-600 via-stone-800 to-black border border-stoneBorder hover:scale-110 transition cursor-pointer"></button>
+                <button type="button" data-color="Ceramic Pink" title="Ceramic Pink" class="hero-swatch w-7 h-7 rounded-full bg-gradient-to-br from-pink-100 via-rose-300 to-pink-400 border border-stoneBorder hover:scale-110 transition cursor-pointer"></button>
+                <button type="button" data-color="Ceramic White" title="Ceramic White" class="hero-swatch w-7 h-7 rounded-full bg-gradient-to-br from-white via-stone-100 to-stone-300 border border-stoneBorder hover:scale-110 transition cursor-pointer"></button>
+              </div>
+            </div>
+
             <!-- 3-Photo Thumbnail Strip -->
             <div class="grid grid-cols-3 gap-3 mt-3.5" id="photoThumbnails">
               <button type="button" data-index="0" class="thumb-btn aspect-square rounded-xl overflow-hidden border-2 border-charcoal bg-stoneSoft transition cursor-pointer">
-                <img src="https://i.ibb.co.com/bjXVjGzw/one.jpg" alt="AMOVAN AURA View 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                <img src="https://i.ibb.co.com/bjXVjGzw/one.jpg" alt="AMOVAN AURA View 1" class="ring-color-target w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
               </button>
-              <button type="button" data-index="1" class="thumb-btn aspect-square rounded-xl overflow-hidden border border-stoneBorder opacity-70 hover:opacity-100 bg-stoneSoft transition cursor-pointer">
-                <img src="https://i.ibb.co.com/6cYt504T/two.jpg" alt="AMOVAN AURA View 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              <button type="button" data-index="1" class="thumb-btn aspect-square rounded-xl overflow-hidden border border-stoneBorder opacity-75 hover:opacity-100 bg-stoneSoft transition cursor-pointer">
+                <img src="https://i.ibb.co.com/6cYt504T/two.jpg" alt="AMOVAN AURA View 2" class="ring-color-target w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
               </button>
-              <button type="button" data-index="2" class="thumb-btn aspect-square rounded-xl overflow-hidden border border-stoneBorder opacity-70 hover:opacity-100 bg-stoneSoft transition cursor-pointer">
-                <img src="https://i.ibb.co.com/0yf2tpbX/Three.jpg" alt="AMOVAN AURA View 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              <button type="button" data-index="2" class="thumb-btn aspect-square rounded-xl overflow-hidden border border-stoneBorder opacity-75 hover:opacity-100 bg-stoneSoft transition cursor-pointer">
+                <img src="https://i.ibb.co.com/0yf2tpbX/Three.jpg" alt="AMOVAN AURA View 3" class="ring-color-target w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
               </button>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Subtle Scroll Indicator -->
-      <div class="hidden lg:flex flex-col items-center mt-14 text-[11px] uppercase tracking-[0.22em] text-muted">
-        <span>Scroll</span>
-        <span class="w-px h-8 bg-stoneBorder mt-2"></span>
-      </div>
     </div>
   </section>
 
-  <!-- ==================== EDITORIAL WELLNESS PILLARS ("Understand your body. Own your health.") ==================== -->
-  <section id="wellness" class="py-20 sm:py-28 bg-white border-y border-stoneBorder">
+  <!-- ==================== YOUR FREE GIFTS UNLOCKED STRIP ==================== -->
+  <section class="py-10 bg-white border-y border-stoneBorder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Centered Editorial Header -->
-      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-charcoal leading-[1.06]">
-          Understand your body.<br />Own your health.
-        </h2>
-        <p class="mt-5 text-base sm:text-lg text-muted font-light max-w-xl mx-auto leading-relaxed">
-          AMOVAN AURA reads your sleep, heart rhythm, blood oxygen, menstrual cycle, and stress overnight—so every day adds up to a longer, healthier life.
-        </p>
-        <div class="mt-7">
-          <a href="#finishes" class="inline-flex px-7 py-3 rounded-full bg-charcoal text-ivory text-xs sm:text-sm font-medium hover:bg-charcoalSoft transition">
-            Shop AMOVAN AURA
-          </a>
-        </div>
-      </div>
-
-      <!-- 6 Editorial Pillar Cards (Matching tryhaloring.com categories) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article class="rounded-3xl bg-ivory border border-stoneBorder p-8 flex flex-col justify-between hover:border-rosegold-400/60 transition reveal">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Sleep and rest</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 mb-3 leading-snug">Get the best sleep of your life</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              AMOVAN AURA reads your nights so your mornings make sense. At just 2.2g, you won’t feel it while it scores your Deep, REM, and Light sleep stages.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-stoneBorder text-xs font-medium text-charcoal">2.2g featherlight · 24/7 comfort</div>
-        </article>
-
-        <article class="rounded-3xl bg-ivory border border-stoneBorder p-8 flex flex-col justify-between hover:border-rosegold-400/60 transition reveal">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Design & craftsmanship</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 mb-3 leading-snug">Premium Rose Gold for women</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Features a sleek rose gold finish with a refined matte texture, offering an elegant look perfect for women who value both fashion and function.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-stoneBorder text-xs font-medium text-charcoal">Matte Rose Gold · Sizes 6 to 13</div>
-        </article>
-
-        <article class="rounded-3xl bg-ivory border border-stoneBorder p-8 flex flex-col justify-between hover:border-rosegold-400/60 transition reveal">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Activity and fitness</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 mb-3 leading-snug">Bring your fitness goals into focus</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Supports auto activity detection and tracks steps, calories burned, and distance throughout the day alongside your recovery—so you know when to push.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-stoneBorder text-xs font-medium text-charcoal">Auto activity detection</div>
-        </article>
-
-        <article class="rounded-3xl bg-ivory border border-stoneBorder p-8 flex flex-col justify-between hover:border-rosegold-400/60 transition reveal">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Heart & Blood Oxygen</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 mb-3 leading-snug">Listen to what your heart is telling you</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Continuous heart rate and blood oxygen (SpO2) monitoring tracked beat by beat while you sleep, so you can watch your baseline settle as your routine improves.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-stoneBorder text-xs font-medium text-charcoal">24/7 HR & SpO2 telemetry</div>
-        </article>
-
-        <article class="rounded-3xl bg-ivory border border-stoneBorder p-8 flex flex-col justify-between hover:border-rosegold-400/60 transition reveal">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Women's health</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 mb-3 leading-snug">Understand the ins and outs of your cycle</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Precision menstrual cycle tracking that sits quietly in the background, paired with overnight rhythm trends so every phase of the month makes more sense.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-stoneBorder text-xs font-medium text-charcoal">Private cycle insights</div>
-        </article>
-
-        <article class="rounded-3xl bg-ivory border border-stoneBorder p-8 flex flex-col justify-between hover:border-rosegold-400/60 transition reveal">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-600">Stress & Waterproofing</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2 mb-3 leading-snug">Put your stress to the test</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Follows your daily stress and recovery signals while staying protected with certified 5ATM / IP68 waterproofing—safe for swimming, showering, and intense workouts.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-stoneBorder text-xs font-medium text-charcoal">5ATM / IP68 Waterproof</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== READINGS ("Three quiet readings") ==================== -->
-  <section id="readings" class="py-24 sm:py-32 bg-ivory">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-600">Readings</span>
-        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-charcoal mt-3">Three quiet readings</h2>
-        <p class="mt-4 text-base text-muted font-light leading-relaxed">
-          AMOVAN AURA listens while you live. No screens strapped to your wrist, no buzzing. Just three numbers each morning that tell you where you stand.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stoneBorder border-y border-stoneBorder">
-        <div class="py-10 md:px-8 text-center">
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">7h 42m</div>
-          <div class="text-xs font-semibold uppercase tracking-[0.18em] text-rosegold-600 mt-3">Sleep insight</div>
-          <p class="mt-3 text-sm text-muted max-w-xs mx-auto leading-relaxed">
-            Deep, REM, and light phases scored into one clear number by morning.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-8 text-center">
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">56 <span class="text-2xl text-muted">bpm</span></div>
-          <div class="text-xs font-semibold uppercase tracking-[0.18em] text-rosegold-600 mt-3">Heart rhythm</div>
-          <p class="mt-3 text-sm text-muted max-w-xs mx-auto leading-relaxed">
-            Resting rate and overnight recovery, tracked beat by beat.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-8 text-center">
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">98<span class="text-2xl text-muted">%</span></div>
-          <div class="text-xs font-semibold uppercase tracking-[0.18em] text-rosegold-600 mt-3">SpO2 & Stress</div>
-          <p class="mt-3 text-sm text-muted max-w-xs mx-auto leading-relaxed">
-            Blood oxygen and daily stress capacity, read straight from your body.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== BATTERY SECTION ("6–10 days" EDITORIAL CONTRAST) ==================== -->
-  <section class="py-20 sm:py-28 bg-charcoal text-ivory">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-300">Battery</span>
-          <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-white leading-none">
-            6–10 days
-          </h2>
-          <p class="text-lg sm:text-xl text-stone-300 font-light">
-            Charge it in just 1 hour. Forget about it all week.
-          </p>
-          <p class="text-sm sm:text-base text-stone-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-            Enjoy <strong>6–10 days of active usage</strong> and up to <strong>10–15 days of standby time</strong> on a single charge. Recharge from 0% to 100% in just <strong>1 hour</strong>, making AMOVAN AURA ideal for consistent daily use without interruptions.
-          </p>
-          <div class="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0 border-t border-white/10">
-            <div>
-              <div class="font-serif text-2xl sm:text-3xl text-rosegold-200">6–10d</div>
-              <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Usage</div>
-            </div>
-            <div>
-              <div class="font-serif text-2xl sm:text-3xl text-rosegold-200">10–15d</div>
-              <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Standby</div>
-            </div>
-            <div>
-              <div class="font-serif text-2xl sm:text-3xl text-rosegold-200">1 Hour</div>
-              <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Fast Charge</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="rounded-[2rem] overflow-hidden border border-white/10 bg-white/5 aspect-[4/3]">
-            <img src="https://i.ibb.co.com/6cYt504T/two.jpg" alt="AMOVAN AURA Smart Ring Battery and Charging" class="w-full h-full object-cover" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TECHNOLOGY ("The Nano Sensor") ==================== -->
-  <section id="technology" class="py-20 sm:py-28 bg-[#100E0D] text-ivory border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 order-2 lg:order-1">
-          <div class="relative rounded-[2rem] overflow-hidden border border-white/10 bg-white/5 aspect-[4/3]">
-            <img src="https://i.ibb.co.com/0yf2tpbX/Three.jpg" alt="AMOVAN AURA Nano Sensor Technology" class="w-full h-full object-cover" />
-            <!-- Floating Dark Telemetry Pills -->
-            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-              <span class="dark-telemetry-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white">SpO2 98%</span>
-              <span class="dark-telemetry-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white">5ATM / IP68</span>
-              <span class="dark-telemetry-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-rosegold-200">Weight 2.2g</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 order-1 lg:order-2 space-y-5 text-center lg:text-left">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-300">Technology</span>
-          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
-            The Nano Sensor
-          </h2>
-          <p class="text-sm sm:text-base text-stone-300 leading-relaxed max-w-lg mx-auto lg:mx-0">
-            At the heart of AMOVAN AURA sits an ultra-compact biometric sensor array sealed inside a <strong>2.2g matte rose gold</strong> body. It samples your heart rate, blood oxygen, sleep stages, and activity hundreds of times a minute—then sips power so one charge lasts up to 10 days.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== THE AMOVAN AURA APP (4-SCREEN SHOWCASE LIKE TRYHALORING) ==================== -->
-  <section id="app" class="py-24 sm:py-32 bg-ivory border-b border-stoneBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-600">The AMOVAN AURA App</span>
-        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-charcoal mt-3">Every metric, one quiet app</h2>
-        <p class="mt-3 text-base text-muted font-light">Free iOS & Android app included. No subscription, ever.</p>
-      </div>
-
-      <!-- 4 Phone Screens Grid (Plan, Insights, Health, Discover) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Screen 1: Plan -->
-        <div class="rounded-[2.2rem] bg-charcoal text-white p-5 border-4 border-stoneBorder shadow-xl flex flex-col justify-between min-h-[380px]">
-          <div>
-            <div class="flex justify-between items-center text-[10px] text-stone-400 mb-4">
-              <span>9:41</span>
-              <span class="uppercase tracking-widest text-rosegold-300 font-semibold">Plan</span>
-              <span>88%</span>
-            </div>
-            <div class="text-xs text-stone-400">Daily Goals</div>
-            <div class="font-serif text-2xl text-white mt-0.5">Today's Rhythm</div>
-            <div class="mt-5 space-y-3">
-              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div class="flex justify-between text-xs"><span>Sleep Target</span><span class="text-rosegold-300">7h 42m / 8h</span></div>
-                <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden"><div class="w-[92%] h-full bg-rosegold-300 rounded-full"></div></div>
-              </div>
-              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div class="flex justify-between text-xs"><span>Daily Steps</span><span class="text-emerald-300">8,940 / 10k</span></div>
-                <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden"><div class="w-[89%] h-full bg-emerald-400 rounded-full"></div></div>
-              </div>
-              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div class="flex justify-between text-xs"><span>Active Calories</span><span class="text-amber-300">460 kcal</span></div>
-                <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden"><div class="w-[78%] h-full bg-amber-300 rounded-full"></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="text-center text-xs font-medium text-stone-400 pt-4 border-t border-white/10 mt-5">Plan</div>
-        </div>
-
-        <!-- Screen 2: Insights -->
-        <div class="rounded-[2.2rem] bg-charcoal text-white p-5 border-4 border-stoneBorder shadow-xl flex flex-col justify-between min-h-[380px]">
-          <div>
-            <div class="flex justify-between items-center text-[10px] text-stone-400 mb-4">
-              <span>9:41</span>
-              <span class="uppercase tracking-widest text-rosegold-300 font-semibold">Insights</span>
-              <span>88%</span>
-            </div>
-            <div class="text-xs text-stone-400">Wellness Balance</div>
-            <div class="mt-3 p-4 rounded-2xl bg-rosegold-500/15 border border-rosegold-300/25 text-center">
-              <div class="font-serif text-5xl text-rosegold-200">91</div>
-              <div class="text-[11px] text-rosegold-200 uppercase tracking-widest mt-1">Optimal Recovery</div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 mt-3">
-              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div class="text-[10px] text-stone-400">Resting HR</div>
-                <div class="text-base font-semibold mt-0.5">56 bpm</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <div class="text-[10px] text-stone-400">Blood SpO2</div>
-                <div class="text-base font-semibold mt-0.5">98%</div>
-              </div>
-            </div>
-          </div>
-          <div class="text-center text-xs font-medium text-stone-400 pt-4 border-t border-white/10 mt-5">Insights</div>
-        </div>
-
-        <!-- Screen 3: Health -->
-        <div class="rounded-[2.2rem] bg-charcoal text-white p-5 border-4 border-stoneBorder shadow-xl flex flex-col justify-between min-h-[380px]">
-          <div>
-            <div class="flex justify-between items-center text-[10px] text-stone-400 mb-4">
-              <span>9:41</span>
-              <span class="uppercase tracking-widest text-rosegold-300 font-semibold">Health</span>
-              <span>88%</span>
-            </div>
-            <div class="text-xs text-stone-400">Weekly Lifestyle Trend</div>
-            <div class="font-serif text-2xl text-white mt-0.5">+12% vs last month</div>
-            <div class="mt-5 space-y-2.5 text-xs">
-              <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span class="text-stone-300">Deep Sleep</span>
-                <span class="font-semibold text-indigo-300">1h 58m</span>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span class="text-stone-300">Stress Balance</span>
-                <span class="font-semibold text-emerald-300">Calm</span>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span class="text-stone-300">Auto Workouts</span>
-                <span class="font-semibold text-rosegold-200">5 this week</span>
-              </div>
-            </div>
-          </div>
-          <div class="text-center text-xs font-medium text-stone-400 pt-4 border-t border-white/10 mt-5">Health</div>
-        </div>
-
-        <!-- Screen 4: Discover (Women's Cycle & Wellness) -->
-        <div class="rounded-[2.2rem] bg-charcoal text-white p-5 border-4 border-stoneBorder shadow-xl flex flex-col justify-between min-h-[380px]">
-          <div>
-            <div class="flex justify-between items-center text-[10px] text-stone-400 mb-4">
-              <span>9:41</span>
-              <span class="uppercase tracking-widest text-rosegold-300 font-semibold">Discover</span>
-              <span>88%</span>
-            </div>
-            <div class="text-xs text-stone-400">Women's Health</div>
-            <div class="font-serif text-2xl text-white mt-0.5">Cycle Forecast</div>
-            <div class="mt-4 p-4 rounded-2xl bg-rose-500/15 border border-rose-300/25">
-              <div class="text-xs font-semibold text-rose-200">Day 14 · Balanced Phase</div>
-              <p class="text-[11px] text-stone-300 mt-1 leading-relaxed">Overnight resting HR and sleep regularity are aligned with your baseline.</p>
-            </div>
-            <div class="mt-3 p-3 rounded-2xl bg-white/5 border border-white/10 text-xs flex justify-between">
-              <span class="text-stone-300">Monthly App Fee</span>
-              <span class="font-bold text-rosegold-200">$0.00</span>
-            </div>
-          </div>
-          <div class="text-center text-xs font-medium text-stone-400 pt-4 border-t border-white/10 mt-5">Discover</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== BY THE NUMBERS ("Made to disappear on your hand.") ==================== -->
-  <section class="py-20 sm:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center mb-16">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-600">By The Numbers</span>
-        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-3">Made to disappear on your hand.</h2>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">5ATM</div>
-          <div class="text-sm font-semibold text-charcoal mt-3">Waterproof (IP68)</div>
-          <p class="text-xs text-muted mt-1">Swim, shower, and workout in it.</p>
-        </div>
-        <div>
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">$0</div>
-          <div class="text-sm font-semibold text-charcoal mt-3">Subscription</div>
-          <p class="text-xs text-muted mt-1">Every metric included. Free app.</p>
-        </div>
-        <div>
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">2.2g</div>
-          <div class="text-sm font-semibold text-charcoal mt-3">Featherlight Fit</div>
-          <p class="text-xs text-muted mt-1">Sizes 6 to 13 + free sizing kit.</p>
-        </div>
-        <div>
-          <div class="font-serif text-5xl sm:text-6xl text-charcoal">30 nights</div>
-          <div class="text-sm font-semibold text-charcoal mt-3">Risk-free trial</div>
-          <p class="text-xs text-muted mt-1">Full refund if it isn't for you.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== REVIEWS ("What AMOVAN AURA wearers say") ==================== -->
-  <section id="reviews" class="py-20 sm:py-28 bg-ivory border-y border-stoneBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center mb-14">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-600">Reviews</span>
-        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-3">What AMOVAN AURA wearers say</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-3xl bg-white border border-stoneBorder p-8 flex flex-col justify-between">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-600 mb-4">Design & Comfort</div>
-            <p class="font-serif text-2xl text-charcoal leading-snug">
-              “The matte rose gold looks like fine jewelry. At 2.2g I forget it’s even on, and it taught me when to rest.”
-            </p>
-          </div>
-          <div class="mt-8 pt-4 border-t border-stoneBorder flex items-center justify-between text-xs font-medium text-charcoal">
-            <span>Maya L.</span>
-            <span class="text-rosegold-500">★★★★★</span>
-          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold uppercase tracking-wider">✓ Unlocked</span>
+          <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1.5">Your free gifts — added with every AMOVAN AURA</h2>
+          <p class="text-xs sm:text-sm text-muted mt-0.5">No code needed. Both show as $0.00 automatically at checkout.</p>
         </div>
 
-        <div class="rounded-3xl bg-white border border-stoneBorder p-8 flex flex-col justify-between">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-600 mb-4">Sleep & Battery</div>
-            <p class="font-serif text-2xl text-charcoal leading-snug">
-              “I stopped guessing why I was tired. Battery easily lasts a full week and charges back up in an hour.”
-            </p>
-          </div>
-          <div class="mt-8 pt-4 border-t border-stoneBorder flex items-center justify-between text-xs font-medium text-charcoal">
-            <span>Ashley C.</span>
-            <span class="text-rosegold-500">★★★★★</span>
-          </div>
-        </div>
-
-        <div class="rounded-3xl bg-white border border-stoneBorder p-8 flex flex-col justify-between">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-600 mb-4">Women's Health</div>
-            <p class="font-serif text-2xl text-charcoal leading-snug">
-              “The cycle tracking and stress insights from AMOVAN AURA made all the difference. Having the sizing kit included was effortless.”
-            </p>
-          </div>
-          <div class="mt-8 pt-4 border-t border-stoneBorder flex items-center justify-between text-xs font-medium text-charcoal">
-            <span>Tamisha E.</span>
-            <span class="text-rosegold-500">★★★★★</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="text-center text-sm text-muted mt-8">4.9 out of 5 from 2,847 reviews</p>
-    </div>
-  </section>
-
-  <!-- ==================== FINISHES & ORDER CONFIGURATOR ("Choose your finish") ==================== -->
-  <section id="finishes" class="py-20 sm:py-28 bg-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-600">Finishes</span>
-        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-3">Choose your finish</h2>
-        <p class="mt-2 text-base text-muted font-light">Refined matte finishes, one quiet ring. Free sizing kit & app included.</p>
-      </div>
-
-      <div class="rounded-[2rem] bg-ivory border border-stoneBorder p-6 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left: Finish, Size & Bundle -->
-          <div class="lg:col-span-7 space-y-6">
-            <!-- 1. Finish Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-ivory border border-stoneBorder">
+            <span class="w-9 h-9 rounded-xl bg-rosegold-100 text-rosegold-600 flex items-center justify-center font-bold text-sm">⚡</span>
             <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold uppercase tracking-widest text-muted">1. Finish</span>
-                <span id="selectedColorName" class="text-xs font-semibold text-charcoal">Matte Rose Gold</span>
+              <div class="text-xs font-semibold text-charcoal">Premium Charging Case</div>
+              <div class="text-[11px]"><span class="line-through text-muted">$19</span> <span class="text-emerald-700 font-semibold">FREE</span></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-ivory border border-stoneBorder">
+            <span class="w-9 h-9 rounded-xl bg-rosegold-100 text-rosegold-600 flex items-center justify-center font-bold text-sm">🛡</span>
+            <div>
+              <div class="text-xs font-semibold text-charcoal">AuraCare+ Lifetime</div>
+              <div class="text-[11px]"><span class="line-through text-muted">$24</span> <span class="text-emerald-700 font-semibold">FREE</span></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-ivory border border-stoneBorder">
+            <span class="w-9 h-9 rounded-xl bg-rosegold-100 text-rosegold-600 flex items-center justify-center font-bold text-sm">◎</span>
+            <div>
+              <div class="text-xs font-semibold text-charcoal">Home Sizing Kit</div>
+              <div class="text-[11px]"><span class="line-through text-muted">$10</span> <span class="text-emerald-700 font-semibold">FREE</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN KIT CONFIGURATOR & CHECKOUT ("Your kit is reserved · Choose your ring") ==================== -->
+  <section id="choose-ring" class="py-16 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Your kit is reserved
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-2">Choose your ring</h2>
+        <p class="mt-2 text-sm sm:text-base text-muted font-light">Pick a finish and your size. The charging case, sizing kit, and lifetime warranty are added free.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left Column: Live Color-Changing Ring Preview Card -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <div class="rounded-[2rem] bg-white border border-stoneBorder p-4 sm:p-5 shadow-sm">
+            <div class="relative rounded-[1.5rem] overflow-hidden bg-stoneSoft aspect-square">
+              <img
+                id="configRingImg"
+                src="https://i.ibb.co.com/bjXVjGzw/one.jpg"
+                alt="Selected AMOVAN AURA Smart Ring Finish"
+                class="ring-color-target w-full h-full object-cover"
+              />
+              <div id="configTintOverlay" class="pointer-events-none absolute inset-0 transition-all duration-500 mix-blend-color opacity-0"></div>
+              <div class="telemetry-pill absolute bottom-4 left-4 right-4 px-4 py-3 rounded-2xl flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-widest text-muted font-semibold">Selected Finish</div>
+                  <div id="configPreviewName" class="text-sm font-semibold text-charcoal">Matte Rose Gold · US Size 7</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-charcoal text-ivory text-[11px] font-semibold">2.2g</span>
               </div>
+            </div>
+
+            <!-- 4 Quick Spec Badges -->
+            <div class="grid grid-cols-2 gap-2.5 mt-4 text-xs">
+              <div class="p-3 rounded-xl bg-ivory border border-stoneBorder">
+                <div class="font-semibold text-charcoal">6–10 Day Battery</div>
+                <div class="text-[11px] text-muted">1-hr fast charge · 10–15d standby</div>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border border-stoneBorder">
+                <div class="font-semibold text-charcoal">5ATM / IP68 Waterproof</div>
+                <div class="text-[11px] text-muted">Swim, shower & workout safe</div>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border border-stoneBorder">
+                <div class="font-semibold text-charcoal">Women's Health + SpO2</div>
+                <div class="text-[11px] text-muted">HR, sleep, stress & cycle</div>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border border-stoneBorder">
+                <div class="font-semibold text-charcoal">$0 Monthly App Fee</div>
+                <div class="text-[11px] text-muted">Free iOS & Android app forever</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Step-by-Step Kit Configurator + Itemized Checkout Box -->
+        <div class="lg:col-span-7 rounded-[2rem] bg-white border border-stoneBorder p-6 sm:p-8 shadow-sm space-y-7">
+
+          <!-- Header Price Row -->
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-stoneBorder">
+            <div>
+              <h3 class="font-serif text-3xl text-charcoal">AMOVAN AURA</h3>
+              <div class="text-sm text-muted mt-0.5">
+                <span id="selectedColorName" class="font-semibold text-charcoal">Matte Rose Gold</span>
+                <span> · + Charging case & lifetime warranty, free</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="flex items-baseline justify-end gap-2">
+                <span class="text-sm text-muted line-through">$155.00</span>
+                <span class="font-serif text-3xl font-semibold text-charcoal">$69.99</span>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700">You save $85.01 · 55% off</span>
+            </div>
+          </div>
+
+          <!-- STEP 1: COLOR SELECTOR (CLASSIC + SEASONAL COLLECTION) -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">1. Color — Click to preview on ring</span>
+              <span id="colorCollectionTag" class="text-xs text-rosegold-600 font-medium">Classic Collection</span>
+            </div>
+
+            <!-- Classic Collection -->
+            <div>
+              <div class="text-[11px] text-muted font-medium mb-2">Classic Collection</div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <button type="button" data-color="Matte Rose Gold" class="color-btn p-3 rounded-2xl bg-white border-2 border-charcoal text-left transition cursor-pointer">
-                  <span class="block w-7 h-7 rounded-full bg-gradient-to-br from-rosegold-200 via-rosegold-400 to-rosegold-600 mb-2"></span>
+                <button type="button" data-color="Matte Rose Gold" class="color-btn p-3 rounded-2xl bg-ivory border-2 border-charcoal text-left transition cursor-pointer">
+                  <span class="block w-8 h-8 rounded-full bg-gradient-to-br from-rosegold-200 via-rosegold-400 to-rosegold-600 mb-2 shadow-inner"></span>
                   <span class="block text-xs font-semibold text-charcoal">Matte Rose Gold</span>
-                  <span class="block text-[11px] text-muted">$69.99</span>
+                  <span class="block text-[10px] text-rosegold-600 font-medium">Bestseller</span>
                 </button>
                 <button type="button" data-color="Matte Gold" class="color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer">
-                  <span class="block w-7 h-7 rounded-full bg-gradient-to-br from-amber-200 via-yellow-500 to-amber-700 mb-2"></span>
+                  <span class="block w-8 h-8 rounded-full bg-gradient-to-br from-amber-200 via-yellow-500 to-amber-700 mb-2 shadow-inner"></span>
                   <span class="block text-xs font-semibold text-charcoal">Matte Gold</span>
-                  <span class="block text-[11px] text-muted">$69.99</span>
+                  <span class="block text-[10px] text-muted">Warm finish</span>
                 </button>
                 <button type="button" data-color="Titanium Silver" class="color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer">
-                  <span class="block w-7 h-7 rounded-full bg-gradient-to-br from-slate-200 to-slate-400 mb-2"></span>
+                  <span class="block w-8 h-8 rounded-full bg-gradient-to-br from-slate-100 via-slate-300 to-slate-500 mb-2 shadow-inner"></span>
                   <span class="block text-xs font-semibold text-charcoal">Titanium Silver</span>
-                  <span class="block text-[11px] text-muted">$69.99</span>
+                  <span class="block text-[10px] text-muted">Brushed metal</span>
                 </button>
                 <button type="button" data-color="Matte Black" class="color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer">
-                  <span class="block w-7 h-7 rounded-full bg-gradient-to-br from-stone-600 to-stone-950 mb-2"></span>
+                  <span class="block w-8 h-8 rounded-full bg-gradient-to-br from-stone-600 via-stone-800 to-black mb-2 shadow-inner"></span>
                   <span class="block text-xs font-semibold text-charcoal">Matte Black</span>
-                  <span class="block text-[11px] text-muted">$69.99</span>
+                  <span class="block text-[10px] text-muted">Stealth matte</span>
                 </button>
               </div>
             </div>
 
-            <!-- 2. Size Selection (US 6 to 13) -->
+            <!-- Seasonal Collection -->
             <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="text-xs font-semibold uppercase tracking-widest text-muted">2. Size (US 6–13)</span>
-                <a href="#sizing" class="text-xs font-medium text-rosegold-600 hover:underline">Sizing Calculator ↓</a>
+              <div class="text-[11px] text-muted font-medium mb-2">Seasonal Collection</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" data-color="Ceramic Pink" class="color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer">
+                  <span class="block w-8 h-8 rounded-full bg-gradient-to-br from-pink-100 via-rose-300 to-pink-400 mb-2 shadow-inner"></span>
+                  <span class="block text-xs font-semibold text-charcoal">Ceramic Pink</span>
+                  <span class="block text-[10px] text-muted">Soft blush</span>
+                </button>
+                <button type="button" data-color="Ceramic White" class="color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer">
+                  <span class="block w-8 h-8 rounded-full bg-gradient-to-br from-white via-stone-100 to-stone-300 border border-stoneBorder mb-2 shadow-inner"></span>
+                  <span class="block text-xs font-semibold text-charcoal">Ceramic White</span>
+                  <span class="block text-[10px] text-muted">Pearl finish</span>
+                </button>
               </div>
-              <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
-                <button type="button" data-size="6" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">6</button>
-                <button type="button" data-size="7" class="size-btn py-2.5 rounded-xl text-xs font-semibold border-2 border-charcoal bg-charcoal text-ivory transition cursor-pointer">7</button>
-                <button type="button" data-size="8" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">8</button>
-                <button type="button" data-size="9" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">9</button>
-                <button type="button" data-size="10" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">10</button>
-                <button type="button" data-size="11" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">11</button>
-                <button type="button" data-size="12" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">12</button>
-                <button type="button" data-size="13" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">13</button>
-              </div>
-            </div>
-
-            <!-- 3. Pack Selection -->
-            <div class="space-y-2.5">
-              <span class="text-xs font-semibold uppercase tracking-widest text-muted block">3. Select Pack</span>
-              <label class="bundle-card flex items-center justify-between p-4 rounded-2xl border border-stoneBorder bg-white cursor-pointer transition" data-bundle="single" data-price="69.99">
-                <div class="flex items-center gap-3">
-                  <input type="radio" name="bundle" value="single" class="w-4 h-4 accent-charcoal" />
-                  <div>
-                    <div class="font-semibold text-charcoal text-sm">1x AMOVAN AURA Smart Ring</div>
-                    <div class="text-xs text-muted">Free Sizing Kit + 1-Hr Fast Charging Case</div>
-                  </div>
-                </div>
-                <div class="text-right">
-                  <div class="text-sm font-bold text-charcoal">$69.99</div>
-                  <div class="text-[11px] text-muted line-through">$119.99</div>
-                </div>
-              </label>
-
-              <label class="bundle-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-charcoal bg-white cursor-pointer transition" data-bundle="couple" data-price="104.99">
-                <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-charcoal text-ivory text-[10px] font-semibold uppercase tracking-wider">Most Popular</span>
-                <div class="flex items-center gap-3">
-                  <input type="radio" name="bundle" value="couple" checked class="w-4 h-4 accent-charcoal" />
-                  <div>
-                    <div class="font-semibold text-charcoal text-sm">2x AMOVAN AURA Smart Rings (Gift Pack)</div>
-                    <div class="text-xs text-rosegold-600 font-medium">Save Extra 25% + Free Express Shipping</div>
-                  </div>
-                </div>
-                <div class="text-right">
-                  <div class="text-sm font-bold text-charcoal">$104.99</div>
-                  <div class="text-[11px] text-muted line-through">$239.98</div>
-                </div>
-              </label>
             </div>
           </div>
 
-          <!-- Right: Order Summary Card -->
-          <div class="lg:col-span-5 rounded-3xl bg-white border border-stoneBorder p-6 space-y-5 shadow-sm">
-            <div class="flex items-center gap-4">
-              <img src="https://i.ibb.co.com/bjXVjGzw/one.jpg" alt="AMOVAN AURA Thumbnail" class="w-16 h-16 rounded-2xl object-cover border border-stoneBorder" />
+          <!-- STEP 2: RING SIZE (US 6–13) + INLINE "FIND MY SIZE" TOOL -->
+          <div class="space-y-3 pt-2 border-t border-stoneBorder">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">2. Ring Size (US 6–13)</span>
+              <button id="toggleSizeFinderBtn" type="button" class="text-xs font-semibold text-rosegold-600 hover:underline cursor-pointer">
+                Find my size ↓
+              </button>
+            </div>
+
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <button type="button" data-size="6" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">6</button>
+              <button type="button" data-size="7" class="size-btn py-2.5 rounded-xl text-xs font-semibold border-2 border-charcoal bg-charcoal text-ivory transition cursor-pointer">7</button>
+              <button type="button" data-size="8" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">8</button>
+              <button type="button" data-size="9" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">9</button>
+              <button type="button" data-size="10" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">10</button>
+              <button type="button" data-size="11" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">11</button>
+              <button type="button" data-size="12" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">12</button>
+              <button type="button" data-size="13" class="size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer">13</button>
+            </div>
+            <p class="text-xs text-muted">
+              <strong class="text-charcoal">Wrong size? Free swap within 30 days.</strong> True to size: order your usual US ring size (plus a free sizing kit is included).
+            </p>
+
+            <!-- Collapsible Inline Size Finder (Paper Strip + Height/Weight Estimator like tryhaloring.com) -->
+            <div id="inlineSizeFinder" class="hidden rounded-2xl bg-ivory border border-stoneBorder p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2 border-b border-stoneBorder pb-3">
+                <button type="button" data-tab="paper" class="size-tab-btn px-3.5 py-1.5 rounded-full bg-charcoal text-ivory text-xs font-medium cursor-pointer">Paper Strip (mm)</button>
+                <button type="button" data-tab="estimate" class="size-tab-btn px-3.5 py-1.5 rounded-full bg-white border border-stoneBorder text-charcoal text-xs font-medium cursor-pointer">Estimate by Height & Weight</button>
+              </div>
+
+              <!-- Tab A: Paper Strip Slider -->
+              <div id="sizeTabPaper" class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="text-muted">Slide to your finger circumference:</span>
+                  <div class="flex items-center gap-2">
+                    <span id="mmValue" class="px-2.5 py-1 rounded-full bg-white border border-stoneBorder font-semibold text-charcoal">54.5 mm</span>
+                    <span class="text-muted">→</span>
+                    <span id="recommendedSize" class="px-3 py-1 rounded-full bg-charcoal text-ivory font-semibold">US Size 7 (EU 54)</span>
+                  </div>
+                </div>
+                <input id="mmSlider" type="range" min="51" max="70" step="0.5" value="54.5" class="w-full accent-charcoal cursor-pointer h-1.5 bg-stoneBorder rounded-lg" />
+                <button id="applySliderSizeBtn" type="button" class="text-xs font-semibold text-rosegold-600 hover:underline cursor-pointer">Select this size for my ring →</button>
+              </div>
+
+              <!-- Tab B: Height & Weight Estimator -->
+              <div id="sizeTabEstimate" class="hidden space-y-3">
+                <p class="text-xs text-muted">A quick starting size for women's index/ring fingers based on height & weight.</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-medium text-muted mb-1">Weight (lbs)</label>
+                    <input id="estWeight" type="number" value="135" min="85" max="320" class="w-full px-3 py-2 rounded-xl border border-stoneBorder bg-white text-xs text-charcoal" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-muted mb-1">Height (inches, e.g. 65 = 5'5")</label>
+                    <input id="estHeight" type="number" value="65" min="55" max="80" class="w-full px-3 py-2 rounded-xl border border-stoneBorder bg-white text-xs text-charcoal" />
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <button id="runEstimateBtn" type="button" class="px-4 py-2 rounded-full bg-charcoal text-ivory text-xs font-medium cursor-pointer">Estimate my size</button>
+                  <span id="estResultText" class="text-xs font-semibold text-rosegold-600"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: OPTIONAL UPGRADES (Matching tryhaloring.com) -->
+          <div class="space-y-2.5 pt-2 border-t border-stoneBorder">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">3. Optional upgrades</span>
+              <span class="text-[11px] text-muted">Only if you want them</span>
+            </div>
+
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-stoneBorder bg-ivory/60 cursor-pointer hover:border-charcoal/40 transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="upgGiftWrap" checked class="upgrade-chk w-4 h-4 accent-charcoal rounded" data-price="0" />
+                <div>
+                  <div class="text-xs font-semibold text-charcoal">Premium Gift Wrapping</div>
+                  <div class="text-[11px] text-muted">Luxury rose-gold embossed gift-ready box</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700">Free</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-stoneBorder bg-white cursor-pointer hover:border-charcoal/40 transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="upgSecondRing" class="upgrade-chk w-4 h-4 accent-charcoal rounded" data-price="35.00" />
+                <div>
+                  <div class="text-xs font-semibold text-charcoal">Add a 2nd AMOVAN AURA Ring (Couple's Gift Pack)</div>
+                  <div class="text-[11px] text-rosegold-600 font-medium">Save 50% on your second ring ($35 instead of $69.99)</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-charcoal">+$35.00</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-stoneBorder bg-white cursor-pointer hover:border-charcoal/40 transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="upgExpressShip" class="upgrade-chk w-4 h-4 accent-charcoal rounded" data-price="9.99" />
+                <div>
+                  <div class="text-xs font-semibold text-charcoal">Express Priority US & EU Shipping</div>
+                  <div class="text-[11px] text-muted">Insured 3–5 business day expedited delivery</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-charcoal">+$9.99</span>
+            </label>
+          </div>
+
+          <!-- STEP 4: ITEMIZED KIT CHECKOUT SUMMARY -->
+          <div class="rounded-2xl bg-ivory border border-stoneBorder p-5 space-y-2.5 text-sm">
+            <div class="flex justify-between">
+              <span id="summaryRingLine" class="font-medium text-charcoal">AMOVAN AURA · Matte Rose Gold (US 7)</span>
+              <span><span class="text-xs text-muted line-through mr-1.5">$102.00</span><strong class="text-charcoal">$69.99</strong></span>
+            </div>
+            <div class="flex justify-between text-xs text-muted">
+              <span>Premium 1-Hour Charging Case</span>
+              <span><span class="line-through mr-1.5">$19.00</span><strong class="text-emerald-700">Free</strong></span>
+            </div>
+            <div class="flex justify-between text-xs text-muted">
+              <span>AuraCare+ Lifetime Warranty</span>
+              <span><span class="line-through mr-1.5">$24.00</span><strong class="text-emerald-700">Free</strong></span>
+            </div>
+            <div class="flex justify-between text-xs text-muted">
+              <span>Home Sizing Kit (US 6–13)</span>
+              <span><span class="line-through mr-1.5">$10.00</span><strong class="text-emerald-700">Free</strong></span>
+            </div>
+            <div id="summaryUpgradesContainer" class="space-y-1.5"></div>
+
+            <div class="pt-3 mt-2 border-t border-stoneBorder flex items-baseline justify-between">
               <div>
-                <div class="font-semibold text-charcoal">AMOVAN AURA</div>
-                <div id="summaryMeta" class="text-xs text-muted mt-0.5">Matte Rose Gold · US Size 7</div>
+                <span class="font-semibold text-charcoal">Subtotal</span>
+                <span id="summarySavingsBadge" class="ml-2 text-xs font-semibold text-emerald-700">You save $85.01</span>
+              </div>
+              <div class="text-right">
+                <span id="summaryComparePrice" class="text-xs text-muted line-through mr-1.5">$155.00</span>
+                <span id="summaryTotalPrice" class="font-serif text-2xl font-bold text-charcoal">$69.99</span>
               </div>
             </div>
-
-            <ul class="space-y-2 text-xs text-muted border-y border-stoneBorder py-4">
-              <li class="flex justify-between"><span>iOS & Android App</span><span class="text-charcoal font-medium">Free Forever</span></li>
-              <li class="flex justify-between"><span>Home Sizing Kit</span><span class="text-charcoal font-medium">Included Free</span></li>
-              <li class="flex justify-between"><span>US & EU Tracked Shipping</span><span class="text-charcoal font-medium">Free</span></li>
-              <li class="flex justify-between"><span>30-Night Risk-Free Trial</span><span class="text-charcoal font-medium">Full Refund</span></li>
-            </ul>
-
-            <button id="addToCartBtn" type="button" class="w-full py-4 px-6 rounded-full bg-charcoal hover:bg-charcoalSoft text-ivory font-medium text-sm tracking-wide transition flex items-center justify-center gap-2 cursor-pointer">
-              <span>Add to Cart</span>
-              <span>·</span>
-              <span id="ctaPrice">$104.99</span>
-            </button>
           </div>
-        </div>
-      </div>
 
-      <!-- Interactive Sizing Guide -->
-      <div id="sizing" class="mt-8 rounded-3xl bg-ivory border border-stoneBorder p-6 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-          <div>
-            <h3 class="font-serif text-2xl text-charcoal">Sizing Guide (US 6 to 13)</h3>
-            <p class="text-xs text-muted mt-0.5">Wrap a paper strip around your finger and slide to your circumference in millimeters (mm).</p>
+          <!-- CHECKOUT CTAs -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="addToCartBtn" type="button" class="w-full py-4 px-6 rounded-full border-2 border-charcoal bg-white hover:bg-stoneSoft text-charcoal font-semibold text-sm tracking-wide transition cursor-pointer">
+                Add to Cart · <span id="ctaPrice">$69.99</span>
+              </button>
+              <button id="directCheckoutBtn" type="button" class="w-full py-4 px-6 rounded-full bg-charcoal hover:bg-charcoalSoft text-ivory font-semibold text-sm tracking-wide transition shadow-lg shadow-charcoal/15 cursor-pointer">
+                Proceed to Checkout →
+              </button>
+            </div>
+            <p class="text-[11px] text-center text-muted">
+              The free case, sizing kit & lifetime warranty are added automatically and show as $0 in your cart. No code needed.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px] text-center text-muted">
+              <span class="py-1.5 px-2 rounded-lg bg-ivory border border-stoneBorder">30-night trial</span>
+              <span class="py-1.5 px-2 rounded-lg bg-ivory border border-stoneBorder">Free size swap</span>
+              <span class="py-1.5 px-2 rounded-lg bg-ivory border border-stoneBorder">$0 app forever</span>
+              <span class="py-1.5 px-2 rounded-lg bg-ivory border border-stoneBorder">6–10 day battery</span>
+            </div>
           </div>
-          <div class="flex items-center gap-2.5">
-            <span id="mmValue" class="px-3 py-1.5 rounded-full bg-white border border-stoneBorder font-semibold text-charcoal text-xs">54.5 mm</span>
-            <span class="text-muted">→</span>
-            <span id="recommendedSize" class="px-3.5 py-1.5 rounded-full bg-charcoal text-ivory font-semibold text-xs">US Size 7 (EU 54)</span>
-          </div>
-        </div>
-        <input id="mmSlider" type="range" min="51" max="70" step="0.5" value="54.5" class="w-full accent-charcoal cursor-pointer h-1.5 bg-stoneBorder rounded-lg" />
-        <div class="flex justify-between text-[11px] text-muted mt-2">
-          <span>51.5 mm (Size 6)</span>
-          <span>60 mm (Size 9)</span>
-          <span>70 mm (Size 13)</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CLOSING BANNER ("Begin your balance" LIKE TRYHALORING) ==================== -->
-  <section class="py-24 sm:py-32 bg-charcoal text-ivory text-center">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 reveal space-y-6">
-      <div class="text-[11px] font-semibold uppercase tracking-[0.24em] text-rosegold-300">
-        6–10 DAY BATTERY · ONE QUIET RING
+  <!-- ==================== AURACARE+ LIFETIME WARRANTY ("Covered for life, not for 30 days.") ==================== -->
+  <section id="auracare" class="py-20 sm:py-28 bg-white border-y border-stoneBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosegold-600">Included free in your kit</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-2">Covered for life, not for 30 days.</h2>
+        <p class="mt-3 text-sm sm:text-base text-muted font-light leading-relaxed">
+          Every AMOVAN AURA ring comes with a 30-day warranty. <strong>AuraCare+</strong> keeps protection going for as long as you own the ring, and adds accidental damage. Normally $24—free in your kit.
+        </p>
       </div>
-      <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-white">
-        Begin your balance
-      </h2>
-      <p class="text-lg text-stone-300 font-light">
-        $69.99, free app & sizing kit included · 30-night risk-free trial
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-stone-400">
-        <span>6–10 day battery</span>
-        <span>·</span>
-        <span>5ATM / IP68 waterproof</span>
-        <span>·</span>
-        <span>2.2g Matte Rose Gold</span>
+
+      <!-- 4 Coverage Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="p-6 rounded-3xl bg-ivory border border-stoneBorder">
+          <div class="font-semibold text-charcoal text-sm mb-2">Accidental damage</div>
+          <p class="text-xs text-muted leading-relaxed">Dropped it, knocked it, scratched it. Everyday accidents are covered, not just factory faults.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-ivory border border-stoneBorder">
+          <div class="font-semibold text-charcoal text-sm mb-2">Manufacturing defects, for life</div>
+          <p class="text-xs text-muted leading-relaxed">Anything wrong from the factory is covered for as long as you own your ring.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-ivory border border-stoneBorder">
+          <div class="font-semibold text-charcoal text-sm mb-2">Hardware & sensor failures</div>
+          <p class="text-xs text-muted leading-relaxed">If the battery, optical sensors, or charging contacts stop working under normal use, we replace it.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-ivory border border-stoneBorder">
+          <div class="font-semibold text-charcoal text-sm mb-2">Priority support</div>
+          <p class="text-xs text-muted leading-relaxed">AuraCare+ claims jump straight to the front of the queue with our dedicated support team.</p>
+        </div>
       </div>
-      <div class="pt-4">
-        <a href="#finishes" class="inline-flex px-10 py-4 rounded-full bg-ivory text-charcoal hover:bg-rosegold-200 font-medium text-sm tracking-wide transition">
-          Shop AMOVAN AURA
-        </a>
+
+      <!-- Comparison Table: Standard vs AuraCare+ -->
+      <div class="overflow-x-auto rounded-3xl border border-stoneBorder bg-ivory">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-stoneBorder bg-white">
+              <th class="py-4 px-5 font-semibold text-charcoal">What's covered</th>
+              <th class="py-4 px-5 font-medium text-muted text-center">Standard Ring</th>
+              <th class="py-4 px-5 font-semibold text-charcoal text-center bg-rosegold-100/60">AuraCare+ <span class="text-emerald-700 font-bold">(Free in kit)</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stoneBorder">
+            <tr>
+              <td class="py-3.5 px-5 text-charcoal font-medium">Coverage duration</td>
+              <td class="py-3.5 px-5 text-center text-muted">30 days</td>
+              <td class="py-3.5 px-5 text-center font-semibold text-charcoal bg-rosegold-100/30">Lifetime</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 text-charcoal font-medium">Manufacturing defects</td>
+              <td class="py-3.5 px-5 text-center text-muted">First 30 days</td>
+              <td class="py-3.5 px-5 text-center font-semibold text-emerald-700 bg-rosegold-100/30">✓ Covered for life</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 text-charcoal font-medium">Hardware & sensor failures</td>
+              <td class="py-3.5 px-5 text-center text-muted">First 30 days</td>
+              <td class="py-3.5 px-5 text-center font-semibold text-emerald-700 bg-rosegold-100/30">✓ Covered for life</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 text-charcoal font-medium">Accidental damage</td>
+              <td class="py-3.5 px-5 text-center text-muted">—</td>
+              <td class="py-3.5 px-5 text-center font-semibold text-emerald-700 bg-rosegold-100/30">✓ Covered</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 text-charcoal font-medium">Priority replacement support</td>
+              <td class="py-3.5 px-5 text-center text-muted">—</td>
+              <td class="py-3.5 px-5 text-center font-semibold text-emerald-700 bg-rosegold-100/30">✓ Included</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <p class="text-xs text-stone-400">Ships in every size from 6 to 13.</p>
+    </div>
+  </section>
+
+  <!-- ==================== TOMORROW MORNING SLEEP SCORE + REVIEWS ==================== -->
+  <section id="sleep-score" class="py-20 sm:py-28 bg-charcoal text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosegold-300">Tomorrow morning</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-white leading-tight">
+            Wake up to your sleep score.
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 font-light leading-relaxed">
+            Wear your 2.2g AMOVAN AURA ring to bed tonight. In the morning, the free app gives you one clear number for the night—tracking deep sleep, heart rate, blood oxygen, stress, and menstrual cycle without a bulky watch.
+          </p>
+          <ul class="space-y-2.5 text-sm text-stone-200 pt-2">
+            <li class="flex items-center gap-2.5"><span class="text-rosegold-300">✓</span> A single score for sleep, recovery & daily readiness</li>
+            <li class="flex items-center gap-2.5"><span class="text-rosegold-300">✓</span> Auto activity detection for steps, calories & distance</li>
+            <li class="flex items-center gap-2.5"><span class="text-rosegold-300">✓</span> 5ATM / IP68 waterproof with 6–10 day battery life</li>
+          </ul>
+          <div class="pt-3">
+            <a href="#choose-ring" class="inline-flex px-8 py-3.5 rounded-full bg-ivory text-charcoal hover:bg-rosegold-200 text-sm font-semibold transition">
+              Choose my ring
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-sm rounded-[2.4rem] bg-[#1E1B18] border-4 border-white/10 p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center text-[11px] text-stone-400">
+              <span>AMOVAN AURA App</span>
+              <span class="text-emerald-400 font-semibold">Optimal · 91</span>
+            </div>
+            <div class="p-5 rounded-2xl bg-rosegold-500/15 border border-rosegold-300/25 text-center">
+              <div class="text-xs uppercase tracking-widest text-rosegold-200">Sleep Score</div>
+              <div class="font-serif text-6xl text-white my-1">88</div>
+              <div class="text-xs text-stone-300">7h 42m asleep · 1h 58m Deep</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] text-stone-400">Resting HR</div>
+                <div class="text-sm font-bold text-white mt-0.5">56 bpm</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] text-stone-400">SpO2</div>
+                <div class="text-sm font-bold text-white mt-0.5">98%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-[10px] text-stone-400">Cycle Day</div>
+                <div class="text-sm font-bold text-rosegold-200 mt-0.5">Day 14</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER REVIEWS ==================== -->
+  <section id="reviews" class="py-20 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosegold-600">Verified Owners</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-charcoal mt-2">What AMOVAN AURA owners say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white border border-stoneBorder p-7 flex flex-col justify-between">
+          <p class="font-serif text-xl text-charcoal leading-snug">
+            “Lightweight, looks like a stylish piece of matte rose gold jewelry, and comfortable enough to sleep in 24/7. Battery easily lasts a full week.”
+          </p>
+          <div class="mt-6 pt-4 border-t border-stoneBorder flex justify-between text-xs font-medium text-charcoal">
+            <span>Maya L. · Verified Buyer</span>
+            <span class="text-rosegold-500">★★★★★</span>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-white border border-stoneBorder p-7 flex flex-col justify-between">
+          <p class="font-serif text-xl text-charcoal leading-snug">
+            “I own both AMOVAN AURA and a $300 ring. This one is lighter at 2.2g, tracks my steps, sleep, heart rate and cycle accurately, and has zero monthly fees.”
+          </p>
+          <div class="mt-6 pt-4 border-t border-stoneBorder flex justify-between text-xs font-medium text-charcoal">
+            <span>Ashley C. · Verified Buyer</span>
+            <span class="text-rosegold-500">★★★★★</span>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-white border border-stoneBorder p-7 flex flex-col justify-between">
+          <p class="font-serif text-xl text-charcoal leading-snug">
+            “Getting the 1-hour charging case, sizing kit, and lifetime warranty free in the Black Friday kit made this a no-brainer.”
+          </p>
+          <div class="mt-6 pt-4 border-t border-stoneBorder flex justify-between text-xs font-medium text-charcoal">
+            <span>Tamisha E. · Verified Buyer</span>
+            <span class="text-rosegold-500">★★★★★</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -898,37 +907,101 @@
   <!-- ==================== MOBILE STICKY BOTTOM BAR ==================== -->
   <div id="mobileStickyBar" class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-lg border-t border-stoneBorder px-4 py-3 flex items-center justify-between gap-3 translate-y-full transition-transform duration-300 shadow-lg">
     <div>
-      <div class="text-[11px] text-muted" id="stickyPackLabel">Gift Pack (2x Rings)</div>
-      <div class="font-bold text-charcoal text-base" id="stickyPrice">$104.99</div>
+      <div class="text-[11px] text-emerald-700 font-semibold" id="stickyPackLabel">Free Case + Lifetime Warranty</div>
+      <div class="font-bold text-charcoal text-base" id="stickyPrice">$69.99 <span class="text-xs font-normal text-muted line-through">$155</span></div>
     </div>
     <button id="stickyAddBtn" type="button" class="flex-1 py-3 px-5 rounded-full bg-charcoal text-ivory font-medium text-sm cursor-pointer">
-      Add to Cart
+      Claim My Kit
     </button>
   </div>
 
-  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER (WITH DISCOUNT CODE LIKE TRYHALORING) ==================== -->
-  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+  <!-- ==================== SLIDE-OVER CART & EXPRESS CHECKOUT DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
     <div id="cartDrawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-ivory border-l border-stoneBorder flex flex-col translate-x-full transition-transform duration-300">
       <div class="p-5 border-b border-stoneBorder flex items-center justify-between bg-white">
-        <h3 class="font-serif text-2xl text-charcoal">Cart</h3>
+        <h3 id="drawerTitle" class="font-serif text-2xl text-charcoal">Your Kit Cart</h3>
         <button id="closeCartBtn" type="button" class="p-2 rounded-full hover:bg-stoneSoft text-charcoal cursor-pointer">✕</button>
       </div>
-      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-      <div class="p-5 border-t border-stoneBorder bg-white space-y-4">
-        <!-- Discount Code Row -->
-        <div class="flex gap-2">
-          <input id="discountInput" type="text" placeholder="Discount code (try AURA10)" class="flex-1 px-3.5 py-2.5 rounded-full border border-stoneBorder bg-ivory text-xs text-charcoal focus:outline-none focus:border-charcoal" />
-          <button id="applyDiscountBtn" type="button" class="px-4 py-2.5 rounded-full border border-charcoal text-xs font-medium text-charcoal hover:bg-charcoal hover:text-ivory transition cursor-pointer">Apply</button>
+
+      <!-- STEP A: CART ITEMS VIEW -->
+      <div id="cartViewPanel" class="flex-1 flex flex-col overflow-hidden">
+        <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        <div class="p-5 border-t border-stoneBorder bg-white space-y-3.5">
+          <div class="flex gap-2">
+            <input id="discountInput" type="text" placeholder="Discount code (try AURA10)" class="flex-1 px-3.5 py-2.5 rounded-full border border-stoneBorder bg-ivory text-xs text-charcoal focus:outline-none focus:border-charcoal" />
+            <button id="applyDiscountBtn" type="button" class="px-4 py-2.5 rounded-full border border-charcoal text-xs font-medium text-charcoal hover:bg-charcoal hover:text-ivory transition cursor-pointer">Apply</button>
+          </div>
+          <div class="flex items-center justify-between text-base font-semibold">
+            <span class="text-charcoal">Subtotal</span>
+            <span id="cartSubtotal" class="text-lg text-charcoal">$0.00 USD</span>
+          </div>
+          <button id="goToCheckoutFormBtn" type="button" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-charcoalSoft text-ivory font-medium text-sm tracking-wide transition cursor-pointer">
+            Proceed to Express Checkout →
+          </button>
         </div>
-        <div class="text-[11px] text-muted">Taxes and shipping calculated at checkout</div>
-        <div class="flex items-center justify-between text-base font-semibold">
-          <span class="text-charcoal">Subtotal</span>
-          <span id="cartSubtotal" class="text-lg text-charcoal">$0.00 USD</span>
-        </div>
-        <button id="checkoutBtn" type="button" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-charcoalSoft text-ivory font-medium text-sm tracking-wide transition cursor-pointer">
-          Check out
-        </button>
       </div>
+
+      <!-- STEP B: EXPRESS CHECKOUT FORM VIEW -->
+      <form id="checkoutFormPanel" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+          <button id="backToCartBtn" type="button" class="text-xs font-medium text-rosegold-600 hover:underline cursor-pointer">← Back to Cart</button>
+
+          <!-- Express Pay Buttons -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="express-pay-btn py-2.5 rounded-xl bg-[#5A31F4] text-white text-xs font-bold cursor-pointer">Shop Pay</button>
+            <button type="button" class="express-pay-btn py-2.5 rounded-xl bg-black text-white text-xs font-semibold cursor-pointer">Apple Pay</button>
+            <button type="button" class="express-pay-btn py-2.5 rounded-xl bg-[#FFC439] text-[#003087] text-xs font-black italic cursor-pointer">PayPal</button>
+          </div>
+
+          <div class="text-center text-[11px] uppercase tracking-widest text-muted">or pay with card</div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Email</label>
+              <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">First Name</label>
+                <input type="text" required placeholder="Jane" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Last Name</label>
+                <input type="text" required placeholder="Doe" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Shipping Address (US / EU / UK)</label>
+              <input type="text" required placeholder="123 Main Street, Apt 4B" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">City</label>
+                <input type="text" required placeholder="Austin" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">ZIP / Postal Code</label>
+                <input type="text" required placeholder="78701" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Card Number (Demo Preview)</label>
+              <input type="text" required placeholder="4242 •••• •••• 4242" class="w-full px-3.5 py-2.5 rounded-xl border border-stoneBorder bg-white text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 border-t border-stoneBorder bg-white space-y-3">
+          <div class="flex items-center justify-between text-sm font-semibold">
+            <span>Total Due Today</span>
+            <span id="checkoutTotalLabel" class="text-lg text-charcoal">$69.99 USD</span>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-charcoalSoft text-ivory font-semibold text-sm tracking-wide transition cursor-pointer">
+            Complete Order
+          </button>
+          <p class="text-[11px] text-center text-muted">256-bit SSL Encrypted · 30-Night Risk-Free Trial</p>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -942,35 +1015,140 @@
     (function () {
       'use strict';
 
-      /* ---------- 1. STATE ---------- */
+      /* ---------- 1. FINISH COLOR PRESETS (REAL-TIME RING VISUAL COLOR CHANGE) ---------- */
+      const finishStyles = {
+        'Matte Rose Gold': {
+          filter: 'none',
+          tintBg: 'transparent',
+          tintOpacity: '0',
+          dotClass: 'from-rosegold-200 via-rosegold-400 to-rosegold-600',
+          collection: 'Classic Collection'
+        },
+        'Matte Gold': {
+          filter: 'hue-rotate(24deg) saturate(1.32) brightness(1.04)',
+          tintBg: 'rgba(218, 175, 55, 0.28)',
+          tintOpacity: '0.28',
+          dotClass: 'from-amber-200 via-yellow-500 to-amber-700',
+          collection: 'Classic Collection'
+        },
+        'Titanium Silver': {
+          filter: 'saturate(0.08) brightness(1.12) contrast(1.06)',
+          tintBg: 'rgba(203, 213, 225, 0.25)',
+          tintOpacity: '0.22',
+          dotClass: 'from-slate-100 via-slate-300 to-slate-500',
+          collection: 'Classic Collection'
+        },
+        'Matte Black': {
+          filter: 'saturate(0.1) brightness(0.42) contrast(1.4)',
+          tintBg: 'rgba(20, 20, 20, 0.45)',
+          tintOpacity: '0.35',
+          dotClass: 'from-stone-600 via-stone-800 to-black',
+          collection: 'Classic Collection'
+        },
+        'Ceramic Pink': {
+          filter: 'hue-rotate(-14deg) saturate(1.38) brightness(1.07)',
+          tintBg: 'rgba(244, 165, 190, 0.3)',
+          tintOpacity: '0.25',
+          dotClass: 'from-pink-100 via-rose-300 to-pink-400',
+          collection: 'Seasonal Collection'
+        },
+        'Ceramic White': {
+          filter: 'saturate(0.04) brightness(1.32) contrast(0.92)',
+          tintBg: 'rgba(255, 255, 255, 0.35)',
+          tintOpacity: '0.28',
+          dotClass: 'from-white via-stone-100 to-stone-300',
+          collection: 'Seasonal Collection'
+        }
+      };
+
+      /* ---------- 2. STATE ---------- */
       const state = {
         color: 'Matte Rose Gold',
         size: '7',
-        bundle: 'couple',
-        price: 104.99,
+        basePrice: 69.99,
+        comparePrice: 155.00,
         discountApplied: false,
         cart: []
       };
 
-      /* ---------- 2. 3-PHOTO GALLERY ---------- */
+      /* ---------- 3. APPLY RING COLOR VISUALLY ACROSS ALL RING IMAGES ---------- */
+      const ringColorTargets = document.querySelectorAll('.ring-color-target');
+      const heroTintOverlay = document.getElementById('heroTintOverlay');
+      const configTintOverlay = document.getElementById('configTintOverlay');
+      const heroColorLabel = document.getElementById('heroColorLabel');
+      const heroColorDot = document.getElementById('heroColorDot');
+      const selectedColorName = document.getElementById('selectedColorName');
+      const colorCollectionTag = document.getElementById('colorCollectionTag');
+      const configPreviewName = document.getElementById('configPreviewName');
+      const summaryRingLine = document.getElementById('summaryRingLine');
+
+      function applyRingColor(colorName) {
+        const preset = finishStyles[colorName] || finishStyles['Matte Rose Gold'];
+        state.color = colorName;
+
+        // Visually transform all ring images smoothly
+        ringColorTargets.forEach(img => {
+          img.style.filter = preset.filter;
+        });
+
+        // Subtle metallic/ceramic tint overlay
+        [heroTintOverlay, configTintOverlay].forEach(el => {
+          el.style.backgroundColor = preset.tintBg;
+          el.style.opacity = preset.tintOpacity;
+        });
+
+        // Update labels & swatch dot
+        heroColorLabel.textContent = colorName;
+        heroColorDot.className = `w-3.5 h-3.5 rounded-full bg-gradient-to-br ${preset.dotClass} border border-black/10`;
+        selectedColorName.textContent = colorName;
+        colorCollectionTag.textContent = preset.collection;
+        configPreviewName.textContent = `${colorName} · US Size ${state.size}`;
+        summaryRingLine.textContent = `AMOVAN AURA · ${colorName} (US ${state.size})`;
+
+        // Sync Hero quick swatches
+        document.querySelectorAll('.hero-swatch').forEach(btn => {
+          if (btn.dataset.color === colorName) {
+            btn.classList.add('ring-2', 'ring-charcoal', 'ring-offset-2');
+          } else {
+            btn.classList.remove('ring-2', 'ring-charcoal', 'ring-offset-2');
+          }
+        });
+
+        // Sync Configurator color cards
+        document.querySelectorAll('.color-btn').forEach(btn => {
+          if (btn.dataset.color === colorName) {
+            btn.className = 'color-btn p-3 rounded-2xl bg-ivory border-2 border-charcoal text-left transition cursor-pointer';
+          } else {
+            btn.className = 'color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer';
+          }
+        });
+      }
+
+      document.querySelectorAll('.color-btn, .hero-swatch').forEach(btn => {
+        btn.addEventListener('click', () => applyRingColor(btn.dataset.color));
+      });
+
+      /* ---------- 4. 3-PHOTO GALLERY ---------- */
       const galleryImages = [
-        { src: 'https://i.ibb.co.com/bjXVjGzw/one.jpg', alt: 'AMOVAN AURA Matt Smart Ring — View 1' },
-        { src: 'https://i.ibb.co.com/6cYt504T/two.jpg', alt: 'AMOVAN AURA Matt Smart Ring — View 2' },
-        { src: 'https://i.ibb.co.com/0yf2tpbX/Three.jpg', alt: 'AMOVAN AURA Matt Smart Ring — View 3' }
+        { src: 'https://i.ibb.co.com/bjXVjGzw/one.jpg', alt: 'AMOVAN AURA Smart Ring — View 1' },
+        { src: 'https://i.ibb.co.com/6cYt504T/two.jpg', alt: 'AMOVAN AURA Smart Ring — View 2' },
+        { src: 'https://i.ibb.co.com/0yf2tpbX/Three.jpg', alt: 'AMOVAN AURA Smart Ring — View 3' }
       ];
       let currentPhotoIndex = 0;
 
       const productPhotoImg = document.getElementById('productPhotoImg');
+      const configRingImg = document.getElementById('configRingImg');
       const photoCounter = document.getElementById('photoCounter');
       const thumbBtns = document.querySelectorAll('.thumb-btn');
 
       function updateGalleryPhoto(index) {
         currentPhotoIndex = (index + galleryImages.length) % galleryImages.length;
         const item = galleryImages[currentPhotoIndex];
-        productPhotoImg.style.opacity = '0.3';
+        productPhotoImg.style.opacity = '0.35';
         setTimeout(() => {
           productPhotoImg.src = item.src;
-          productPhotoImg.alt = item.alt;
+          productPhotoImg.alt = `${item.alt} (${state.color})`;
+          configRingImg.src = item.src;
           productPhotoImg.style.opacity = '1';
         }, 140);
         photoCounter.textContent = `${currentPhotoIndex + 1} / ${galleryImages.length}`;
@@ -978,7 +1156,7 @@
         thumbBtns.forEach((btn, idx) => {
           btn.className = idx === currentPhotoIndex
             ? 'thumb-btn aspect-square rounded-xl overflow-hidden border-2 border-charcoal bg-stoneSoft transition cursor-pointer'
-            : 'thumb-btn aspect-square rounded-xl overflow-hidden border border-stoneBorder opacity-70 hover:opacity-100 bg-stoneSoft transition cursor-pointer';
+            : 'thumb-btn aspect-square rounded-xl overflow-hidden border border-stoneBorder opacity-75 hover:opacity-100 bg-stoneSoft transition cursor-pointer';
         });
       }
 
@@ -986,63 +1164,43 @@
       document.getElementById('prevPhotoBtn').addEventListener('click', () => updateGalleryPhoto(currentPhotoIndex - 1));
       document.getElementById('nextPhotoBtn').addEventListener('click', () => updateGalleryPhoto(currentPhotoIndex + 1));
 
-      /* ---------- 3. CONFIGURATOR (FINISH, SIZE, PACK) ---------- */
-      const selectedColorName = document.getElementById('selectedColorName');
-      const summaryMeta = document.getElementById('summaryMeta');
-      const ctaPrice = document.getElementById('ctaPrice');
-      const stickyPrice = document.getElementById('stickyPrice');
-      const stickyPackLabel = document.getElementById('stickyPackLabel');
-
-      function updateSummaryMeta() {
-        summaryMeta.textContent = `${state.color} · US Size ${state.size}`;
+      /* ---------- 5. SIZE SELECTOR & INLINE SIZE FINDER ---------- */
+      function selectSize(sizeStr) {
+        state.size = String(sizeStr);
+        document.querySelectorAll('.size-btn').forEach(b => {
+          b.className = b.dataset.size === state.size
+            ? 'size-btn py-2.5 rounded-xl text-xs font-semibold border-2 border-charcoal bg-charcoal text-ivory transition cursor-pointer'
+            : 'size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer';
+        });
+        configPreviewName.textContent = `${state.color} · US Size ${state.size}`;
+        summaryRingLine.textContent = `AMOVAN AURA · ${state.color} (US ${state.size})`;
       }
 
-      document.querySelectorAll('.color-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.color-btn').forEach(b => {
-            b.className = 'color-btn p-3 rounded-2xl bg-white border border-stoneBorder hover:border-charcoal/40 text-left transition cursor-pointer';
-          });
-          btn.className = 'color-btn p-3 rounded-2xl bg-white border-2 border-charcoal text-left transition cursor-pointer';
-          state.color = btn.dataset.color;
-          selectedColorName.textContent = state.color;
-          updateSummaryMeta();
-        });
-      });
-
       document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectSize(btn.dataset.size));
+      });
+
+      const inlineSizeFinder = document.getElementById('inlineSizeFinder');
+      document.getElementById('toggleSizeFinderBtn').addEventListener('click', () => {
+        inlineSizeFinder.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.size-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.size-btn').forEach(b => {
-            b.className = 'size-btn py-2.5 rounded-xl text-xs font-semibold border border-stoneBorder bg-white hover:border-charcoal transition cursor-pointer';
+          document.querySelectorAll('.size-tab-btn').forEach(b => {
+            b.className = 'size-tab-btn px-3.5 py-1.5 rounded-full bg-white border border-stoneBorder text-charcoal text-xs font-medium cursor-pointer';
           });
-          btn.className = 'size-btn py-2.5 rounded-xl text-xs font-semibold border-2 border-charcoal bg-charcoal text-ivory transition cursor-pointer';
-          state.size = btn.dataset.size;
-          updateSummaryMeta();
+          btn.className = 'size-tab-btn px-3.5 py-1.5 rounded-full bg-charcoal text-ivory text-xs font-medium cursor-pointer';
+          const isPaper = btn.dataset.tab === 'paper';
+          document.getElementById('sizeTabPaper').classList.toggle('hidden', !isPaper);
+          document.getElementById('sizeTabEstimate').classList.toggle('hidden', isPaper);
         });
       });
 
-      document.querySelectorAll('.bundle-card').forEach(card => {
-        card.addEventListener('click', () => {
-          document.querySelectorAll('.bundle-card').forEach(c => {
-            c.classList.remove('border-2', 'border-charcoal');
-            c.classList.add('border', 'border-stoneBorder');
-          });
-          card.classList.remove('border', 'border-stoneBorder');
-          card.classList.add('border-2', 'border-charcoal');
-          const radio = card.querySelector('input[type="radio"]');
-          if (radio) radio.checked = true;
-
-          state.bundle = card.dataset.bundle;
-          state.price = parseFloat(card.dataset.price);
-          ctaPrice.textContent = `$${state.price.toFixed(2)}`;
-          stickyPrice.textContent = `$${state.price.toFixed(2)}`;
-          stickyPackLabel.textContent = state.bundle === 'couple' ? 'Gift Pack (2x Rings)' : 'Starter Pack (1x Ring)';
-        });
-      });
-
-      /* ---------- 4. RING SIZE CALCULATOR ---------- */
       const mmSlider = document.getElementById('mmSlider');
       const mmValue = document.getElementById('mmValue');
       const recommendedSize = document.getElementById('recommendedSize');
+      let latestSliderUsSize = 7;
       const sizeTable = [
         { us: 6, eu: 52, maxMm: 53.1 },
         { us: 7, eu: 54, maxMm: 55.6 },
@@ -1058,17 +1216,122 @@
         const val = parseFloat(e.target.value);
         mmValue.textContent = `${val.toFixed(1)} mm`;
         const match = sizeTable.find(row => val <= row.maxMm) || sizeTable[sizeTable.length - 1];
+        latestSliderUsSize = match.us;
         recommendedSize.textContent = `US Size ${match.us} (EU ${match.eu})`;
       });
 
-      /* ---------- 5. SLIDE-OVER CART ---------- */
+      document.getElementById('applySliderSizeBtn').addEventListener('click', () => {
+        selectSize(latestSliderUsSize);
+        showToast(`US Size ${latestSliderUsSize} selected!`);
+      });
+
+      document.getElementById('runEstimateBtn').addEventListener('click', () => {
+        const weight = parseFloat(document.getElementById('estWeight').value) || 135;
+        const height = parseFloat(document.getElementById('estHeight').value) || 65;
+        const bmi = (weight / (height * height)) * 703;
+        let est = 7;
+        if (bmi < 19.5) est = 6;
+        else if (bmi < 22.5) est = 7;
+        else if (bmi < 25.5) est = 8;
+        else if (bmi < 28.5) est = 9;
+        else if (bmi < 32) est = 10;
+        else est = 11;
+        document.getElementById('estResultText').textContent = `Estimated: US Size ${est}`;
+        selectSize(est);
+      });
+
+      /* ---------- 6. OPTIONAL UPGRADES & ITEMIZED SUMMARY ---------- */
+      const upgGiftWrap = document.getElementById('upgGiftWrap');
+      const upgSecondRing = document.getElementById('upgSecondRing');
+      const upgExpressShip = document.getElementById('upgExpressShip');
+      const summaryUpgradesContainer = document.getElementById('summaryUpgradesContainer');
+      const summaryTotalPrice = document.getElementById('summaryTotalPrice');
+      const summaryComparePrice = document.getElementById('summaryComparePrice');
+      const summarySavingsBadge = document.getElementById('summarySavingsBadge');
+      const ctaPrice = document.getElementById('ctaPrice');
+      const stickyPrice = document.getElementById('stickyPrice');
+
+      function computeKitPricing() {
+        let total = state.basePrice;
+        let compare = state.comparePrice;
+        let upgradesHtml = '';
+        const selectedUpgrades = [];
+
+        if (upgGiftWrap.checked) {
+          upgradesHtml += `<div class="flex justify-between text-xs text-muted"><span>Premium Gift Wrapping</span><strong class="text-emerald-700">Free</strong></div>`;
+          selectedUpgrades.push('Gift Wrap');
+        }
+        if (upgSecondRing.checked) {
+          total += 35.00;
+          compare += 69.99;
+          upgradesHtml += `<div class="flex justify-between text-xs text-charcoal"><span>2nd AMOVAN AURA Ring (50% Off)</span><strong>+$35.00</strong></div>`;
+          selectedUpgrades.push('2nd Ring');
+        }
+        if (upgExpressShip.checked) {
+          total += 9.99;
+          compare += 9.99;
+          upgradesHtml += `<div class="flex justify-between text-xs text-charcoal"><span>Express Priority Shipping (3–5 Days)</span><strong>+$9.99</strong></div>`;
+          selectedUpgrades.push('Express Shipping');
+        }
+
+        const savings = compare - total;
+        summaryUpgradesContainer.innerHTML = upgradesHtml;
+        summaryTotalPrice.textContent = `$${total.toFixed(2)}`;
+        summaryComparePrice.textContent = `$${compare.toFixed(2)}`;
+        summarySavingsBadge.textContent = `You save $${savings.toFixed(2)}`;
+        ctaPrice.textContent = `$${total.toFixed(2)}`;
+        stickyPrice.innerHTML = `$${total.toFixed(2)} <span class="text-xs font-normal text-muted line-through">$${compare.toFixed(0)}</span>`;
+
+        return { total, compare, selectedUpgrades };
+      }
+
+      document.querySelectorAll('.upgrade-chk').forEach(chk => {
+        chk.addEventListener('change', computeKitPricing);
+      });
+
+      /* ---------- 7. LIVE COUNTDOWN TIMER ---------- */
+      let remainingSeconds = (2 * 86400) + (14 * 3600) + (48 * 60) + 32;
+      function updateCountdown() {
+        if (remainingSeconds <= 0) return;
+        remainingSeconds--;
+        const d = Math.floor(remainingSeconds / 86400);
+        const h = Math.floor((remainingSeconds % 86400) / 3600);
+        const m = Math.floor((remainingSeconds % 3600) / 60);
+        const s = remainingSeconds % 60;
+        document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      }
+      setInterval(updateCountdown, 1000);
+
+      /* ---------- 8. SLIDE-OVER CART & EXPRESS CHECKOUT FLOW ---------- */
       const cartOverlay = document.getElementById('cartOverlay');
       const cartDrawer = document.getElementById('cartDrawer');
+      const cartViewPanel = document.getElementById('cartViewPanel');
+      const checkoutFormPanel = document.getElementById('checkoutFormPanel');
+      const drawerTitle = document.getElementById('drawerTitle');
       const cartItemsEl = document.getElementById('cartItems');
       const cartSubtotalEl = document.getElementById('cartSubtotal');
+      const checkoutTotalLabel = document.getElementById('checkoutTotalLabel');
       const cartBadge = document.getElementById('cartBadge');
 
-      function openCart() {
+      function showCartStep() {
+        drawerTitle.textContent = 'Your Kit Cart';
+        cartViewPanel.classList.remove('hidden');
+        checkoutFormPanel.classList.add('hidden');
+      }
+
+      function showCheckoutStep() {
+        if (state.cart.length === 0) addCurrentKitToCart(false);
+        drawerTitle.textContent = 'Express Checkout';
+        cartViewPanel.classList.add('hidden');
+        checkoutFormPanel.classList.remove('hidden');
+      }
+
+      function openDrawer(goDirectlyToCheckout = false) {
+        if (goDirectlyToCheckout) showCheckoutStep();
+        else showCartStep();
         cartOverlay.classList.remove('hidden');
         requestAnimationFrame(() => {
           cartOverlay.classList.remove('opacity-0');
@@ -1076,7 +1339,7 @@
         });
       }
 
-      function closeCart() {
+      function closeDrawer() {
         cartOverlay.classList.add('opacity-0');
         cartDrawer.classList.add('translate-x-full');
         setTimeout(() => cartOverlay.classList.add('hidden'), 300);
@@ -1086,7 +1349,7 @@
         const toast = document.getElementById('toastModal');
         document.getElementById('toastText').textContent = msg;
         toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 3000);
+        setTimeout(() => toast.classList.add('hidden'), 3200);
       }
 
       function renderCart() {
@@ -1094,28 +1357,32 @@
         cartBadge.textContent = totalQty;
 
         if (state.cart.length === 0) {
-          cartItemsEl.innerHTML = `<div class="text-center py-16 text-muted text-sm">Your cart is currently empty.</div>`;
+          cartItemsEl.innerHTML = `<div class="text-center py-16 text-muted text-sm">Your kit cart is currently empty.</div>`;
           cartSubtotalEl.textContent = '$0.00 USD';
+          checkoutTotalLabel.textContent = '$0.00 USD';
           return;
         }
 
         let subtotal = 0;
         cartItemsEl.innerHTML = state.cart.map((item, idx) => {
           subtotal += item.price * item.qty;
-          const packTitle = item.bundle === 'couple'
-            ? '2x AMOVAN AURA Smart Rings (Gift Pack)'
-            : '1x AMOVAN AURA Smart Ring';
+          const extras = item.upgrades.length ? ` · ${item.upgrades.join(', ')}` : '';
           return `
-            <div class="p-4 rounded-2xl bg-white border border-stoneBorder flex items-center justify-between gap-3">
-              <div>
-                <div class="font-semibold text-charcoal text-sm">${packTitle}</div>
-                <div class="text-xs text-muted mt-0.5">${item.color} · US Size ${item.size}</div>
-                <div class="font-semibold text-charcoal mt-1">$${(item.price * item.qty).toFixed(2)}</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" data-idx="${idx}" data-act="dec" class="cart-qty-btn w-7 h-7 rounded-full border border-stoneBorder hover:border-charcoal text-charcoal text-sm cursor-pointer">−</button>
-                <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
-                <button type="button" data-idx="${idx}" data-act="inc" class="cart-qty-btn w-7 h-7 rounded-full border border-stoneBorder hover:border-charcoal text-charcoal text-sm cursor-pointer">+</button>
+            <div class="p-4 rounded-2xl bg-white border border-stoneBorder space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-charcoal text-sm">AMOVAN AURA Black Friday Kit</div>
+                  <div class="text-xs text-muted mt-0.5">${item.color} · US Size ${item.size}${extras}</div>
+                  <div class="text-[11px] text-emerald-700 font-medium mt-1">+ Free Charging Case, Sizing Kit & AuraCare+ ($0)</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-semibold text-charcoal">$${(item.price * item.qty).toFixed(2)}</div>
+                  <div class="flex items-center gap-1.5 mt-2 justify-end">
+                    <button type="button" data-idx="${idx}" data-act="dec" class="cart-qty-btn w-6 h-6 rounded-full border border-stoneBorder hover:border-charcoal text-charcoal text-xs cursor-pointer">−</button>
+                    <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                    <button type="button" data-idx="${idx}" data-act="inc" class="cart-qty-btn w-6 h-6 rounded-full border border-stoneBorder hover:border-charcoal text-charcoal text-xs cursor-pointer">+</button>
+                  </div>
+                </div>
               </div>
             </div>
           `;
@@ -1123,6 +1390,7 @@
 
         if (state.discountApplied) subtotal = subtotal * 0.9;
         cartSubtotalEl.textContent = `$${subtotal.toFixed(2)} USD`;
+        checkoutTotalLabel.textContent = `$${subtotal.toFixed(2)} USD`;
 
         cartItemsEl.querySelectorAll('.cart-qty-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1137,14 +1405,23 @@
         });
       }
 
-      function addCurrentSelectionToCart() {
-        const existing = state.cart.find(
-          i => i.color === state.color && i.size === state.size && i.bundle === state.bundle
-        );
+      function addCurrentKitToCart(openAfter = true, goCheckout = false) {
+        const pricing = computeKitPricing();
+        const key = `${state.color}|${state.size}|${pricing.selectedUpgrades.join(',')}`;
+        const existing = state.cart.find(i => i.key === key);
         if (existing) existing.qty += 1;
-        else state.cart.push({ color: state.color, size: state.size, bundle: state.bundle, price: state.price, qty: 1 });
+        else {
+          state.cart.push({
+            key,
+            color: state.color,
+            size: state.size,
+            upgrades: pricing.selectedUpgrades,
+            price: pricing.total,
+            qty: 1
+          });
+        }
         renderCart();
-        openCart();
+        if (openAfter) openDrawer(goCheckout);
       }
 
       document.getElementById('applyDiscountBtn').addEventListener('click', () => {
@@ -1158,18 +1435,33 @@
         }
       });
 
-      document.getElementById('addToCartBtn').addEventListener('click', addCurrentSelectionToCart);
-      document.getElementById('stickyAddBtn').addEventListener('click', addCurrentSelectionToCart);
-      document.getElementById('openCartBtn').addEventListener('click', openCart);
-      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
-      cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) closeCart(); });
-      document.getElementById('checkoutBtn').addEventListener('click', () => {
-        if (state.cart.length === 0) { showToast('Please add an item to your cart first.'); return; }
-        closeCart();
-        showToast('Ready for checkout! Connect your Shopify or Stripe checkout URL here.');
+      document.getElementById('addToCartBtn').addEventListener('click', () => addCurrentKitToCart(true, false));
+      document.getElementById('directCheckoutBtn').addEventListener('click', () => addCurrentKitToCart(true, true));
+      document.getElementById('stickyAddBtn').addEventListener('click', () => {
+        document.getElementById('choose-ring').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('openCartBtn').addEventListener('click', () => openDrawer(false));
+      document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+      document.getElementById('goToCheckoutFormBtn').addEventListener('click', showCheckoutStep);
+      document.getElementById('backToCartBtn').addEventListener('click', showCartStep);
+      cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) closeDrawer(); });
+
+      document.querySelectorAll('.express-pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeDrawer();
+          showToast(`Connecting to ${btn.textContent.trim()} checkout...`);
+        });
       });
 
-      /* ---------- 6. SCROLL REVEAL & MOBILE STICKY BAR ---------- */
+      checkoutFormPanel.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.cart = [];
+        renderCart();
+        closeDrawer();
+        showToast('Order placed! Your AMOVAN AURA Kit confirmation has been sent.');
+      });
+
+      /* ---------- 9. SCROLL REVEAL & MOBILE STICKY BAR ---------- */
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -1177,15 +1469,16 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
       const mobileStickyBar = document.getElementById('mobileStickyBar');
       window.addEventListener('scroll', () => {
-        if (window.scrollY > 560) mobileStickyBar.classList.remove('translate-y-full');
+        if (window.scrollY > 520) mobileStickyBar.classList.remove('translate-y-full');
         else mobileStickyBar.classList.add('translate-y-full');
       }, { passive: true });
 
+      computeKitPricing();
       renderCart();
     })();
   </script>
