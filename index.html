@@ -182,56 +182,54 @@
             <span class="text-xs font-semibold tracking-wider text-slate-400 uppercase">Only 2.2g • 5ATM/IP68</span>
           </div>
 
-          <!-- MAIN PRODUCT PHOTO AREA -->
-          <!-- Note: Replace the `src` below with your direct downloaded AliExpress product image path (e.g., "images/amovan-rose-gold.jpg") -->
-          <div class="relative z-10 flex items-center justify-center min-h-[300px] sm:min-h-[360px] rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent overflow-hidden">
+          <!-- MAIN PRODUCT PHOTO GALLERY -->
+          <div class="relative z-10 group rounded-2xl overflow-hidden bg-obsidian/60 border border-white/10 aspect-square flex items-center justify-center">
             <img
               id="productPhotoImg"
-              src="https://ae01.alicdn.com/kf/S5b89e1f8e76c45a28c2f879e72f1e1a4X.jpg"
+              src="https://i.ibb.co.com/bjXVjGzw/one.jpg"
               alt="AMOVAN AURA Matt Smart Ring in Rose Gold"
-              class="w-full h-full max-h-[360px] object-contain rounded-2xl transition-opacity duration-300 hidden"
-              onload="this.classList.remove('hidden'); document.getElementById('svgFallbackWrapper').classList.add('hidden');"
+              class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.03]"
               onerror="this.classList.add('hidden'); document.getElementById('svgFallbackWrapper').classList.remove('hidden');"
             />
 
-            <!-- High-Craft Matte Rose Gold Smart Ring Visual Fallback (Shown automatically if external photo is unavailable) -->
-            <div id="svgFallbackWrapper" class="flex flex-col items-center justify-center py-6">
+            <!-- Previous / Next Gallery Arrows -->
+            <button id="prevPhotoBtn" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/70 hover:bg-obsidian/90 border border-white/15 text-white flex items-center justify-center backdrop-blur-md transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+            </button>
+            <button id="nextPhotoBtn" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/70 hover:bg-obsidian/90 border border-white/15 text-white flex items-center justify-center backdrop-blur-md transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <!-- Photo Counter Pill -->
+            <span id="photoCounter" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/75 border border-white/10 text-[11px] font-semibold text-rosegold-200 backdrop-blur-md">
+              1 / 3
+            </span>
+
+            <!-- High-Craft Matte Rose Gold Smart Ring Visual Fallback (Only shown if image fails to load) -->
+            <div id="svgFallbackWrapper" class="hidden flex-col items-center justify-center py-6">
               <svg id="smartRingSvg" class="w-60 h-60 sm:w-72 sm:h-72 animate-float drop-shadow-[0_28px_45px_rgba(0,0,0,0.8)]" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <!-- Matte Rose Gold Default Outer Gradient -->
                   <linearGradient id="ringOuterGrad" x1="35" y1="35" x2="285" y2="285" gradientUnits="userSpaceOnUse">
                     <stop id="stopOuter1" offset="0%" stop-color="#F6D8CE"/>
                     <stop id="stopOuter2" offset="38%" stop-color="#C88470"/>
                     <stop id="stopOuter3" offset="70%" stop-color="#EBC0B1"/>
                     <stop id="stopOuter4" offset="100%" stop-color="#8B4F3F"/>
                   </linearGradient>
-                  <!-- Inner Rim Gradient -->
                   <linearGradient id="ringInnerGrad" x1="80" y1="240" x2="240" y2="80" gradientUnits="userSpaceOnUse">
                     <stop id="stopInner1" offset="0%" stop-color="#6E3B2E"/>
                     <stop id="stopInner2" offset="50%" stop-color="#B97562"/>
                     <stop id="stopInner3" offset="100%" stop-color="#4A251C"/>
                   </linearGradient>
-                  <!-- Biometric Optical Sensor Glow -->
                   <radialGradient id="sensorGlow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#34D399" stop-opacity="1"/>
                     <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
-
-                <!-- Ground Shadow -->
                 <ellipse cx="160" cy="286" rx="92" ry="13" fill="#000000" fill-opacity="0.55"/>
-
-                <!-- Main Matte Band -->
                 <ellipse cx="160" cy="158" rx="108" ry="102" stroke="url(#ringOuterGrad)" stroke-width="34"/>
-
-                <!-- Smooth Inner Shell -->
                 <ellipse cx="160" cy="160" rx="88" ry="82" stroke="url(#ringInnerGrad)" stroke-width="8"/>
-
-                <!-- Subtle Satin/Matte Reflection Arcs -->
                 <path d="M 78 106 A 104 98 0 0 1 215 72" stroke="#FFF5F2" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
                 <path d="M 244 210 A 104 98 0 0 1 112 248" stroke="#FFF5F2" stroke-opacity="0.16" stroke-width="3" stroke-linecap="round"/>
-
-                <!-- Precision Optical Sensors -->
                 <rect x="134" y="232" width="52" height="12" rx="6" fill="#120E14" stroke="#4A3430" stroke-width="1"/>
                 <circle cx="148" cy="238" r="7" fill="url(#sensorGlow)"/>
                 <circle cx="148" cy="238" r="2.4" fill="#6EE7B7"/>
@@ -242,15 +240,17 @@
             </div>
           </div>
 
-          <!-- Quick Photo Upload / Custom Image URL Helper (For Store Owner Preview) -->
-          <div class="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-t border-white/10 pt-3">
-            <a href="https://www.aliexpress.us/item/3256808716323441.html" target="_blank" rel="noopener noreferrer" class="hover:text-rosegold-300 transition underline underline-offset-2">
-              View AliExpress Product Reference ↗
-            </a>
-            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-rosegold-200 transition">
-              <span>📷 Preview Local Photo</span>
-              <input id="localPhotoUpload" type="file" accept="image/*" class="hidden" />
-            </label>
+          <!-- Interactive 3-Photo Thumbnail Strip -->
+          <div class="grid grid-cols-3 gap-3 relative z-10 mt-3.5" id="photoThumbnails">
+            <button type="button" data-index="0" class="thumb-btn aspect-square rounded-xl overflow-hidden border-2 border-rosegold-300 ring-2 ring-rosegold-300/30 bg-obsidian/60 transition cursor-pointer">
+              <img src="https://i.ibb.co.com/bjXVjGzw/one.jpg" alt="AMOVAN AURA Smart Ring View 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" data-index="1" class="thumb-btn aspect-square rounded-xl overflow-hidden border border-white/15 opacity-75 hover:opacity-100 hover:border-rosegold-300/60 bg-obsidian/60 transition cursor-pointer">
+              <img src="https://i.ibb.co.com/6cYt504T/two.jpg" alt="AMOVAN AURA Smart Ring View 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" data-index="2" class="thumb-btn aspect-square rounded-xl overflow-hidden border border-white/15 opacity-75 hover:opacity-100 hover:border-rosegold-300/60 bg-obsidian/60 transition cursor-pointer">
+              <img src="https://i.ibb.co.com/0yf2tpbX/Three.jpg" alt="AMOVAN AURA Smart Ring View 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
           </div>
 
           <!-- Key Spec Pills -->
@@ -734,22 +734,56 @@
         cart: []
       };
 
-      /* ---------- 2. LOCAL PHOTO PREVIEW UPLOADER ---------- */
-      const localPhotoUpload = document.getElementById('localPhotoUpload');
+      /* ---------- 2. INTERACTIVE 3-PHOTO GALLERY ---------- */
+      const galleryImages = [
+        { src: 'https://i.ibb.co.com/bjXVjGzw/one.jpg', alt: 'AMOVAN AURA Matt Smart Ring — View 1' },
+        { src: 'https://i.ibb.co.com/6cYt504T/two.jpg', alt: 'AMOVAN AURA Matt Smart Ring — View 2' },
+        { src: 'https://i.ibb.co.com/0yf2tpbX/Three.jpg', alt: 'AMOVAN AURA Matt Smart Ring — View 3' }
+      ];
+      let currentPhotoIndex = 0;
+
       const productPhotoImg = document.getElementById('productPhotoImg');
       const svgFallbackWrapper = document.getElementById('svgFallbackWrapper');
+      const photoCounter = document.getElementById('photoCounter');
+      const thumbBtns = document.querySelectorAll('.thumb-btn');
 
-      localPhotoUpload.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          productPhotoImg.src = ev.target.result;
+      function updateGalleryPhoto(index) {
+        currentPhotoIndex = (index + galleryImages.length) % galleryImages.length;
+        const item = galleryImages[currentPhotoIndex];
+
+        // Smooth fade transition when switching photos
+        productPhotoImg.style.opacity = '0.25';
+        setTimeout(() => {
+          productPhotoImg.src = item.src;
+          productPhotoImg.alt = item.alt;
           productPhotoImg.classList.remove('hidden');
           svgFallbackWrapper.classList.add('hidden');
-          showToast('Product photo updated in showcase!');
-        };
-        reader.readAsDataURL(file);
+          productPhotoImg.style.opacity = '1';
+        }, 140);
+
+        photoCounter.textContent = `${currentPhotoIndex + 1} / ${galleryImages.length}`;
+
+        thumbBtns.forEach((btn, idx) => {
+          if (idx === currentPhotoIndex) {
+            btn.className = 'thumb-btn aspect-square rounded-xl overflow-hidden border-2 border-rosegold-300 ring-2 ring-rosegold-300/30 bg-obsidian/60 transition cursor-pointer';
+          } else {
+            btn.className = 'thumb-btn aspect-square rounded-xl overflow-hidden border border-white/15 opacity-75 hover:opacity-100 hover:border-rosegold-300/60 bg-obsidian/60 transition cursor-pointer';
+          }
+        });
+      }
+
+      thumbBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateGalleryPhoto(parseInt(btn.getAttribute('data-index'), 10));
+        });
+      });
+
+      document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+        updateGalleryPhoto(currentPhotoIndex - 1);
+      });
+
+      document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+        updateGalleryPhoto(currentPhotoIndex + 1);
       });
 
       /* ---------- 3. DYNAMIC RING FINISH SWITCHER ---------- */
