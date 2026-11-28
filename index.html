@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Smart Ring™ — ২৪/৭ স্লিপ, ফিটনেস ও হেলথ ট্র্যাকার</title>
+
+  <!-- Google Fonts: Inter (English/Numbers) & Hind Siliguri (Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+            display: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06080D',
+            surface: '#0D111A',
+            surfaceLight: '#151B28',
+            accent: '#10B981', // Emerald
+            accentGlow: '#34D399',
+            gold: '#D4AF37',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles for Smooth Scrolling, Glassmorphism & Reveal Animations -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #06080D;
+      color: #F8FAFC;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Background Gradients */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%);
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(17, 23, 36, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Floating Animation for the Ring Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* FAQ Accordion smooth transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 ambient-bg selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 text-slate-950 text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide">
+    <span data-i18n="announcement">✨ সীমিত সময়ের অফার: ২টি রিং (কাপল প্যাক) অর্ডারে অতিরিক্ত ২৫% ছাড় + ফ্রি এক্সপ্রেস শিপিং!</span>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-400 p-[2px] shadow-lg shadow-emerald-500/20">
+          <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+            <span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-400 group-hover:scale-110 transition-transform"></span>
+          </div>
+        </div>
+        <span class="font-display font-extrabold text-lg tracking-wider text-white">AURA <span class="text-emerald-400 font-semibold text-sm">RING™</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-emerald-400 transition-colors" data-i18n="nav_features">ফিচারসমূহ</a>
+        <a href="#compare" class="hover:text-emerald-400 transition-colors" data-i18n="nav_compare">তুলনা</a>
+        <a href="#sizing" class="hover:text-emerald-400 transition-colors" data-i18n="nav_sizing">সাইজ গাইড</a>
+        <a href="#faq" class="hover:text-emerald-400 transition-colors" data-i18n="nav_faq">জিজ্ঞাসা</a>
+      </nav>
+
+      <!-- Actions: Language Switcher + Cart Button -->
+      <div class="flex items-center gap-3">
+        <!-- Language Toggle -->
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition cursor-pointer">
+          EN / বাংলা
+        </button>
+
+        <!-- Cart Trigger -->
+        <button id="openCartBtn" type="button" class="relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer" aria-label="Open Cart">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+          </svg>
+          <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-bold flex items-center justify-center hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & PRODUCT BUY BOX SECTION ==================== -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 lg:pt-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+      <!-- LEFT COLUMN: Interactive Product Showcase -->
+      <div class="lg:col-span-6 lg:sticky lg:top-24">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+          <!-- Decorative Glow -->
+          <div id="ringGlow" class="absolute -inset-10 bg-radial from-emerald-500/20 via-transparent to-transparent blur-3xl pointer-events-none transition-all duration-500"></div>
+
+          <!-- Top Badges -->
+          <div class="flex items-center justify-between relative z-10 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="badge_stock">US & EU ওয়্যারহাউসে স্টক আছে</span>
+            </span>
+            <span class="text-xs font-medium text-slate-400">IP68 / 5ATM</span>
+          </div>
+
+          <!-- Dynamic SVG Smart Ring Illustration -->
+          <div class="relative z-10 flex items-center justify-center py-8 sm:py-12">
+            <svg id="smartRingSvg" class="w-64 h-64 sm:w-80 sm:h-80 animate-float drop-shadow-[0_25px_45px_rgba(0,0,0,0.75)]" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Dynamic Outer Metal Gradient -->
+                <linearGradient id="ringOuterGrad" x1="40" y1="40" x2="280" y2="280" gradientUnits="userSpaceOnUse">
+                  <stop id="stopOuter1" offset="0%" stop-color="#334155"/>
+                  <stop id="stopOuter2" offset="35%" stop-color="#0F172A"/>
+                  <stop id="stopOuter3" offset="65%" stop-color="#475569"/>
+                  <stop id="stopOuter4" offset="100%" stop-color="#020617"/>
+                </linearGradient>
+                <!-- Dynamic Inner Rim Gradient -->
+                <linearGradient id="ringInnerGrad" x1="80" y1="240" x2="240" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop id="stopInner1" offset="0%" stop-color="#0F172A"/>
+                  <stop id="stopInner2" offset="50%" stop-color="#1E293B"/>
+                  <stop id="stopInner3" offset="100%" stop-color="#020617"/>
+                </linearGradient>
+                <!-- Sensor LED Glow -->
+                <radialGradient id="sensorGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#34D399" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Soft Ground Shadow -->
+              <ellipse cx="160" cy="285" rx="92" ry="14" fill="#000000" fill-opacity="0.55"/>
+
+              <!-- Ring 3D Back Rim -->
+              <ellipse cx="160" cy="158" rx="108" ry="102" stroke="url(#ringOuterGrad)" stroke-width="34"/>
+
+              <!-- Inner Titanium Lining -->
+              <ellipse cx="160" cy="160" rx="88" ry="82" stroke="url(#ringInnerGrad)" stroke-width="8"/>
+
+              <!-- Specular Metallic Highlight Arc -->
+              <path d="M 78 105 A 104 98 0 0 1 215 72" stroke="white" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 245 210 A 104 98 0 0 1 110 248" stroke="white" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Optical Biometric Sensors Inside Bottom of Ring -->
+              <rect x="134" y="232" width="52" height="12" rx="6" fill="#090D16" stroke="#334155" stroke-width="1"/>
+              <circle cx="148" cy="238" r="7" fill="url(#sensorGlow)"/>
+              <circle cx="148" cy="238" r="2.5" fill="#6EE7B7"/>
+              <circle cx="160" cy="238" r="2.2" fill="#EF4444" fill-opacity="0.9"/>
+              <circle cx="172" cy="238" r="7" fill="url(#sensorGlow)"/>
+              <circle cx="172" cy="238" r="2.5" fill="#6EE7B7"/>
+            </svg>
+          </div>
+
+          <!-- Live Metric Mini Pills -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 relative z-10 mt-2">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
+              <div class="text-emerald-400 font-display font-bold text-lg sm:text-xl">94%</div>
+              <div class="text-[11px] sm:text-xs text-slate-400" data-i18n="pill_sleep">স্লিপ স্কোর</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
+              <div class="text-cyan-400 font-display font-bold text-lg sm:text-xl">62 <span class="text-xs font-normal">BPM</span></div>
+              <div class="text-[11px] sm:text-xs text-slate-400" data-i18n="pill_hr">হার্ট রেট</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
+              <div class="text-amber-300 font-display font-bold text-lg sm:text-xl">7 <span class="text-xs font-normal" data-i18n="days_unit">দিন</span></div>
+              <div class="text-[11px] sm:text-xs text-slate-400" data-i18n="pill_battery">ব্যাটারি লাইফ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: High-Converting Product Details & Buy Box -->
+      <div class="lg:col-span-6 space-y-6">
+        <!-- Rating & Social Proof -->
+        <div class="flex items-center gap-2 text-sm">
+          <div class="flex text-amber-400">
+            ★★★★★
+          </div>
+          <span class="font-semibold text-white">4.9/5</span>
+          <span class="text-slate-400" data-i18n="reviews_count">(১,৪২০+ ভেরিফায়েড ক্রেতা)</span>
+        </div>
+
+        <!-- Product Title & Subheadline -->
+        <div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-white leading-tight" data-i18n="hero_title">
+            AURA Smart Ring™ — ২৪/৭ স্লিপ, ফিটনেস ও হেলথ ট্র্যাকার
+          </h1>
+          <p class="mt-3 text-base sm:text-lg text-slate-300 leading-relaxed" data-i18n="hero_sub">
+            হাতে ভারী স্মার্টওয়াচ পরা বা ব্যয়বহুল মাসিক সাবস্ক্রিপশন ছাড়াই আপনার ঘুম, হার্ট রেট, ব্লাড অক্সিজেন এবং দৈনন্দিন অ্যাক্টিভিটি ট্র্যাক করুন।
+          </p>
+        </div>
+
+        <!-- Quick Benefit Bullets -->
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-200">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">✓</span>
+            <span data-i18n="bullet_1"><strong>কোনো মাসিক ফি নেই:</strong> ১০০% ফ্রি iOS ও Android অ্যাপ—আজীবন বিনামূল্যে।</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">✓</span>
+            <span data-i18n="bullet_2"><strong>আল্ট্রা-থিন ২.৫ মিমি ডিজাইন:</strong> রাতে পরে ঘুমালে হাতে কোনো ভারী অনুভূতিই হবে না।</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">✓</span>
+            <span data-i18n="bullet_3"><strong>৭ দিনের ব্যাটারি + ফ্রি চার্জিং কেস:</strong> সাথে থাকছে ম্যাগনেটিক পোর্টেবল চার্জিং কেস।</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">✓</span>
+            <span data-i18n="bullet_4"><strong>5ATM ওয়াটারপ্রুফ:</strong> গোসল, সাঁতার কাটা বা জিমের সময় খোলার প্রয়োজন নেই।</span>
+          </li>
+        </ul>
+
+        <!-- Color Selector -->
+        <div class="pt-2">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-sm font-semibold text-slate-300" data-i18n="select_color">কালার বেছে নিন:</span>
+            <span id="selectedColorName" class="text-sm font-semibold text-emerald-400">Midnight Black</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" data-color="Midnight Black" class="color-btn w-11 h-11 rounded-full bg-gradient-to-br from-slate-700 to-slate-950 ring-2 ring-emerald-400 ring-offset-2 ring-offset-obsidian transition cursor-pointer" title="Midnight Black"></button>
+            <button type="button" data-color="Titanium Silver" class="color-btn w-11 h-11 rounded-full bg-gradient-to-br from-slate-200 to-slate-500 ring-1 ring-white/20 hover:ring-white/60 transition cursor-pointer" title="Titanium Silver"></button>
+            <button type="button" data-color="Champagne Gold" class="color-btn w-11 h-11 rounded-full bg-gradient-to-br from-amber-200 via-yellow-500 to-amber-700 ring-1 ring-white/20 hover:ring-white/60 transition cursor-pointer" title="Champagne Gold"></button>
+          </div>
+        </div>
+
+        <!-- Ring Size Selector -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-sm font-semibold text-slate-300" data-i18n="select_size">রিং সাইজ (US):</span>
+            <a href="#sizing" class="text-xs font-semibold text-emerald-400 hover:underline flex items-center gap-1" data-i18n="size_guide_link">
+              📏 ৬০ সেকেন্ডে সাইজ মাপুন
+            </a>
+          </div>
+          <div id="sizeGrid" class="grid grid-cols-7 gap-2">
+            <button type="button" data-size="7" class="size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer">7</button>
+            <button type="button" data-size="8" class="size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer">8</button>
+            <button type="button" data-size="9" class="size-btn py-2.5 rounded-xl text-sm font-semibold border-2 border-emerald-400 bg-emerald-500/15 text-emerald-300 transition cursor-pointer">9</button>
+            <button type="button" data-size="10" class="size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer">10</button>
+            <button type="button" data-size="11" class="size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer">11</button>
+            <button type="button" data-size="12" class="size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer">12</button>
+            <button type="button" data-size="13" class="size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer">13</button>
+          </div>
+        </div>
+
+        <!-- Bundle & Save Offer Cards -->
+        <div class="space-y-3 pt-1">
+          <span class="text-sm font-semibold text-slate-300 block" data-i18n="select_bundle">প্যাক নির্বাচন করুন (বান্ডেল সেভ):</span>
+
+          <!-- Starter Pack -->
+          <label class="bundle-card flex items-center justify-between p-4 rounded-2xl border border-white/15 bg-white/5 cursor-pointer transition hover:border-emerald-400/50" data-bundle="single" data-price="69.99" data-compare="119.99">
+            <div class="flex items-center gap-3.5">
+              <input type="radio" name="bundle" value="single" class="w-4 h-4 accent-emerald-400" />
+              <div>
+                <div class="font-bold text-white" data-i18n="bundle_1_title">১টি স্মার্ট রিং (স্টার্টার প্যাক)</div>
+                <div class="text-xs text-slate-400" data-i18n="bundle_1_sub">৪০% ছাড় + ফ্রি চার্জিং কেস</div>
+              </div>
+            </div>
+            <div class="text-right font-display">
+              <div class="text-lg font-bold text-white">$69.99</div>
+              <div class="text-xs text-slate-400 line-through">$119.99</div>
+            </div>
+          </label>
+
+          <!-- Couple's Pack (Pre-selected Most Popular) -->
+          <label class="bundle-card relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-500/10 cursor-pointer transition" data-bundle="couple" data-price="104.99" data-compare="239.98">
+            <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold tracking-wide uppercase" data-i18n="most_popular">সবচেয়ে জনপ্রিয়</span>
+            <div class="flex items-center gap-3.5">
+              <input type="radio" name="bundle" value="couple" checked class="w-4 h-4 accent-emerald-400" />
+              <div>
+                <div class="font-bold text-white" data-i18n="bundle_2_title">২টি স্মার্ট রিং (কাপল প্যাক)</div>
+                <div class="text-xs text-emerald-300" data-i18n="bundle_2_sub">অতিরিক্ত ২৫% ছাড় + ফ্রি এক্সপ্রেস শিপিং</div>
+              </div>
+            </div>
+            <div class="text-right font-display">
+              <div class="text-lg font-bold text-emerald-300">$104.99</div>
+              <div class="text-xs text-slate-400 line-through">$239.98</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Primary Add to Cart CTA -->
+        <button id="addToCartBtn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-bold text-base sm:text-lg shadow-xl shadow-emerald-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer">
+          <span id="ctaText" data-i18n="cta_btn">অর্ডার করুন — ফ্রি শিপিং</span>
+          <span class="font-display">•</span>
+          <span id="ctaPrice" class="font-display font-extrabold">$104.99</span>
+        </button>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs text-slate-300">
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5">
+            <div class="text-base mb-0.5">🛡️</div>
+            <span data-i18n="trust_1">৩০ দিনের মানি-ব্যাক</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5">
+            <div class="text-base mb-0.5">🔄</div>
+            <span data-i18n="trust_2">ফ্রি সাইজ এক্সচেঞ্জ</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5">
+            <div class="text-base mb-0.5">✈️</div>
+            <span data-i18n="trust_3">৬–১০ দিনে ডেলিভারি</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PROBLEM / SOLUTION BANNER ==================== -->
+  <section class="py-16 sm:py-24 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-emerald-400 mb-4" data-i18n="ps_tag">কেন স্মার্ট রিং?</span>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white leading-snug" data-i18n="ps_title">
+        ভারী স্মার্টওয়াচকে বিদায় জানান, কিন্তু সব হেলথ ডেটা হাতের মুঠোয় রাখুন।
+      </h2>
+      <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto" data-i18n="ps_desc">
+        কব্জিতে ভারী স্মার্টওয়াচ বেঁধে ঘুমানো যেমন অস্বস্তিকর, তেমনি দিনের বেলা ফরমাল পোশাকের সাথেও তা সবসময় মানায় না। AURA Smart Ring-এ এয়ারোস্পেস-গ্রেড স্টেইনলেস স্টিলের ভেতর বসানো হয়েছে নিখুঁত অপটিক্যাল সেন্সর। এটি নীরবে ২৪/৭ আপনার শরীরের ডেটা পর্যবেক্ষণ করে সরাসরি ফোনে সিঙ্ক করে।
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== CORE FEATURES GRID ==================== -->
+  <section id="features" class="py-16 sm:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="feat_heading">একটি ছোট আংটিতে সম্পূর্ণ হেলথ ল্যাব</h2>
+        <p class="mt-3 text-slate-400" data-i18n="feat_sub">আধুনিক বায়োমেট্রিক সেন্সর ও প্রিমিয়াম ডিজাইনের সমন্বয়।</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card rounded-3xl p-7 hover:border-emerald-400/40 transition reveal">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl mb-5">🌙</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f1_title">গভীর ঘুমের বিশ্লেষণ</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="f1_desc">প্রতি রাতে আপনার Awake, REM, Light এবং Deep sleep ধাপগুলো অটোমেটিক ট্র্যাক করে, যাতে সকালে উঠেই রিকভারি স্কোর দেখতে পারেন।</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card rounded-3xl p-7 hover:border-emerald-400/40 transition reveal">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl mb-5">❤️</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f2_title">২৪/৭ হার্ট রেট ও SpO2</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="f2_desc">হার্ট রেট, HRV এবং রক্তের অক্সিজেনের মাত্রা সার্বক্ষণিক নজরে রাখে, যা স্ট্রেস বা ক্লান্তি আগেই শনাক্ত করতে সাহায্য করে।</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card rounded-3xl p-7 hover:border-emerald-400/40 transition reveal">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl mb-5">🏃</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f3_title">সহজ ফিটনেস ও স্টেপ ট্র্যাকিং</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="f3_desc">দৌড়ানো, সাইক্লিং বা ইয়োগা—সব ধরনের ব্যায়ামের সময় হাঁটার ধাপ (Steps), ক্যালোরি বার্ন এবং দূরত্ব অটোমেটিক রেকর্ড করে।</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card rounded-3xl p-7 hover:border-emerald-400/40 transition reveal">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl mb-5">💧</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f4_title">IP68 / 5ATM ওয়াটারপ্রুফ</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="f4_desc">ঘাম ও পানি প্রতিরোধী (৫০ মিটার গভীরতা পর্যন্ত)। জিম, সুইমিং পুল বা গোসলের সময় নিশ্চিন্তে ব্যবহার করুন।</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card rounded-3xl p-7 hover:border-emerald-400/40 transition reveal">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl mb-5">💎</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f5_title">কখনোই কোনো মাসিক ফি নেই</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="f5_desc">নিজের হেলথ ডেটা দেখার জন্য কেন প্রতি মাসে $৬ গুনবেন? iOS ও Android-এ আমাদের ফ্রি অ্যাপ ডাউনলোড করুন আজীবনের জন্য।</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card rounded-3xl p-7 hover:border-emerald-400/40 transition reveal">
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-400 flex items-center justify-center text-2xl mb-5">🔋</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f6_title">পকেট-সাইজ চার্জিং কেস</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="f6_desc">একবার চার্জে ৫–৭ দিন ব্যবহার করা যায়, আর সাথে থাকা ম্যাগনেটিক চার্জিং কেস থেকে পাবেন আরও ৩০ দিনের ব্যাকআপ পাওয়ার।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPARISON TABLE ==================== -->
+  <section id="compare" class="py-16 sm:py-24 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="comp_title">কেন আমাদের স্মার্ট রিংটি সেরা?</h2>
+        <p class="mt-2 text-slate-400" data-i18n="comp_sub">একই ফিচার, কিন্তু দাম ৩ ভাগের ১ ভাগ—এবং কোনো মাসিক চার্জ ছাড়া।</p>
+      </div>
+
+      <div class="glass-card rounded-3xl overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="border-b border-white/10 text-sm">
+              <th class="p-5 text-slate-400 font-semibold" data-i18n="th_feature">ফিচার</th>
+              <th class="p-5 bg-emerald-500/10 text-emerald-300 font-bold text-center">AURA Smart Ring™</th>
+              <th class="p-5 text-slate-300 font-semibold text-center" data-i18n="th_big">বড় ব্র্যান্ডের রিং</th>
+              <th class="p-5 text-slate-300 font-semibold text-center" data-i18n="th_watch">স্মার্টওয়াচ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5 text-sm sm:text-base">
+            <tr>
+              <td class="p-5 font-medium text-slate-200" data-i18n="row_price">দাম</td>
+              <td class="p-5 bg-emerald-500/10 text-center font-display font-bold text-emerald-300">$69.99</td>
+              <td class="p-5 text-center text-slate-400">$299 – $399</td>
+              <td class="p-5 text-center text-slate-400">$249 – $499</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-medium text-slate-200" data-i18n="row_sub">মাসিক অ্যাপ ফি</td>
+              <td class="p-5 bg-emerald-500/10 text-center font-bold text-emerald-300" data-i18n="val_free">$0 (আজীবন ফ্রি)</td>
+              <td class="p-5 text-center text-rose-400">$5.99 / mo</td>
+              <td class="p-5 text-center text-slate-400">$0 – $9.99 / mo</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-medium text-slate-200" data-i18n="row_sleep">ঘুমের সময় আরামদায়ক</td>
+              <td class="p-5 bg-emerald-500/10 text-center text-emerald-300 font-semibold" data-i18n="val_yes_light">✓ অত্যন্ত হালকা</td>
+              <td class="p-5 text-center text-slate-300">✓</td>
+              <td class="p-5 text-center text-rose-400" data-i18n="val_bulky">✕ ভারী ও বিরক্তিকর</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-medium text-slate-200" data-i18n="row_bat">ব্যাটারি লাইফ</td>
+              <td class="p-5 bg-emerald-500/10 text-center text-emerald-300 font-semibold" data-i18n="val_5_7">৫–৭ দিন</td>
+              <td class="p-5 text-center text-slate-300" data-i18n="val_5_7">৫–৭ দিন</td>
+              <td class="p-5 text-center text-slate-400" data-i18n="val_1_2">১–২ দিন</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-medium text-slate-200" data-i18n="row_case">পোর্টেবল চার্জিং কেস</td>
+              <td class="p-5 bg-emerald-500/10 text-center text-emerald-300 font-semibold" data-i18n="val_inc">✓ সম্পূর্ণ ফ্রি</td>
+              <td class="p-5 text-center text-slate-400" data-i18n="val_sep">আলাদা কিনতে হয়</td>
+              <td class="p-5 text-center text-slate-500">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE 60-SECOND SIZING GUIDE ==================== -->
+  <section id="sizing" class="py-16 sm:py-24 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400" data-i18n="size_tag">ফ্রি সাইজ এক্সচেঞ্জ গ্যারান্টি</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white" data-i18n="size_title">৬০ সেকেন্ডে আপনার সঠিক সাইজ বের করুন</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300" data-i18n="size_desc">একটি কাগজের স্ট্রিপ বা সুতা আঙুলে পেঁচিয়ে মিলিমিটারে (mm) মাপ নিন এবং নিচের স্লাইডারটি ঘোরান।</p>
+        </div>
+
+        <!-- Interactive Slider Calculator -->
+        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-6 mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <label for="mmSlider" class="text-sm font-semibold text-slate-200" data-i18n="slider_label">
+              আপনার আঙুলের পরিধি (Circumference in mm):
+            </label>
+            <div class="flex items-center gap-3">
+              <span id="mmValue" class="px-3.5 py-1 rounded-xl bg-white/10 font-display font-bold text-white text-lg">59.5 mm</span>
+              <span class="text-slate-400">→</span>
+              <span id="recommendedSize" class="px-4 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 font-display font-bold text-emerald-300 text-lg">US Size 9 (EU 59.5)</span>
+            </div>
+          </div>
+          <input id="mmSlider" type="range" min="54" max="70" step="0.5" value="59.5" class="w-full accent-emerald-400 cursor-pointer h-2 bg-slate-800 rounded-lg" />
+          <div class="flex justify-between text-xs text-slate-500 font-display mt-2">
+            <span>54 mm (Size 7)</span>
+            <span>62 mm (Size 10)</span>
+            <span>70 mm (Size 13)</span>
+          </div>
+        </div>
+
+        <!-- 3 Simple Steps -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+            <div class="font-bold text-emerald-400 mb-1" data-i18n="step1_t">১. পেঁচিয়ে নিন</div>
+            <p class="text-slate-300" data-i18n="step1_d">পাতলা কাগজ বা সুতা আপনার তর্জনী, মধ্যমা বা অনামিকা আঙুলে আরামদায়কভাবে পেঁচান।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+            <div class="font-bold text-emerald-400 mb-1" data-i18n="step2_t">২. দাগ দিন ও মাপুন</div>
+            <p class="text-slate-300" data-i18n="step2_d">দুই প্রান্ত যেখানে মিলেছে সেখানে দাগ দিয়ে স্কেলে মিলিমিটারে (mm) দৈর্ঘ্য মাপুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+            <div class="font-bold text-emerald-400 mb-1" data-i18n="step3_t">৩. মাঝামাঝি হলে বড়টি নিন</div>
+            <p class="text-slate-300" data-i18n="step3_d">মাপ দুটি সাইজের মাঝামাঝি হলে সারাদিনের আরামের জন্য বড় সাইজটি বেছে নিন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION SECTION ==================== -->
+  <section id="faq" class="py-16 sm:py-24 border-t border-white/5">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="faq_title">সাধারণ জিজ্ঞাসা (FAQs)</h2>
+      </div>
+
+      <div class="space-y-3" id="faqList">
+        <!-- FAQ 1 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden" data-open="true">
+          <button type="button" class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-white cursor-pointer">
+            <span data-i18n="q1">আমাকে কি সত্যিই কোনো মাসিক সাবস্ক্রিপশন ফি দিতে হবে না?</span>
+            <span class="faq-icon text-emerald-400 text-xl transition-transform duration-300 rotate-45">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="a1">
+              না! অন্যান্য স্মার্ট রিংয়ের মতো প্রতি মাসে $৬ চার্জ কাটা হয় না। আমাদের অ্যাপটি Apple App Store এবং Google Play Store-এ আজীবন ১০০% ফ্রি।
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-white cursor-pointer">
+            <span data-i18n="q2">আমি কি এটি পরে গোসল বা সাঁতার কাটতে পারব?</span>
+            <span class="faq-icon text-emerald-400 text-xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="a2">
+              হ্যাঁ। এটি IP68 / 5ATM ওয়াটারপ্রুফ, তাই হাত ধোয়া, গোসল, বৃষ্টি কিংবা সাঁতারের সময় এটি সম্পূর্ণ নিরাপদ।
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-white cursor-pointer">
+            <span data-i18n="q3">আমেরিকা ও ইউরোপে ডেলিভারি হতে কত দিন সময় লাগে?</span>
+            <span class="faq-icon text-emerald-400 text-xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="a3">
+              অর্ডার করার ২৪–৪৮ ঘণ্টার মধ্যে প্রসেস করা হয়। আমেরিকা, ইউকে এবং ইউরোপ জুড়ে ট্র্যাকড ডেলিভারি পৌঁছাতে সাধারণত ৬–১০ কর্মদিবস সময় লাগে।
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-white cursor-pointer">
+            <span data-i18n="q4">ভুল সাইজ অর্ডার করে ফেললে কী করব?</span>
+            <span class="faq-icon text-emerald-400 text-xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="a4">
+              কোনো চিন্তা নেই! ৩০ দিনের মধ্যে আমাদের ২৪/৭ সাপোর্ট টিমে যোগাযোগ করলেই আমরা কোনো ঝামেলা ছাড়াই সঠিক সাইজটি বদলে দেব।
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 py-10 pb-24 sm:pb-12 text-center text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="font-display font-bold text-white text-base mb-2">AURA SMART RING™</div>
+      <p data-i18n="footer_copy">© 2026 AURA Wearable Tech. সর্বস্বত্ব সংরক্ষিত। US & EU ফাস্ট ট্র্যাকড শিপিং।</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY BOTTOM BAR ==================== -->
+  <div id="mobileStickyBar" class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-obsidian/95 backdrop-blur-lg border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3 translate-y-full transition-transform duration-300">
+    <div>
+      <div class="text-xs text-slate-400" id="stickyPackLabel">কাপল প্যাক (২টি রিং)</div>
+      <div class="font-display font-bold text-emerald-400 text-lg" id="stickyPrice">$104.99</div>
+    </div>
+    <button id="stickyAddBtn" type="button" class="flex-1 py-3 px-5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 cursor-pointer" data-i18n="cta_btn_short">
+      অর্ডার করুন
+    </button>
+  </div>
+
+  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div id="cartDrawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-surface border-l border-white/10 flex flex-col translate-x-full transition-transform duration-300">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white" data-i18n="cart_title">আপনার শপিং কার্ট</h3>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-full hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-3 bg-emerald-500/10 border-b border-emerald-500/20 text-xs text-emerald-300 font-medium text-center" data-i18n="cart_free_ship">
+        🎉 অভিনন্দন! আপনি ফ্রি ট্র্যাকড এক্সপ্রেস শিপিং আনলক করেছেন।
+      </div>
+
+      <!-- Cart Items Container -->
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 border-t border-white/10 bg-obsidian/70 space-y-4">
+        <div class="flex items-center justify-between text-base font-bold">
+          <span class="text-slate-300" data-i18n="cart_subtotal">মোট (Subtotal)</span>
+          <span id="cartSubtotal" class="font-display text-xl text-white">$0.00</span>
+        </div>
+        <button id="checkoutBtn" type="button" class="w-full py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-base transition cursor-pointer" data-i18n="cart_checkout">
+          নিরাপদে চেকআউট করুন →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM TOAST / CHECKOUT MESSAGE MODAL ==================== -->
+  <div id="toastModal" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-2xl hidden transition-all">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. STATE MANAGEMENT ---------- */
+      const state = {
+        lang: 'bn',
+        color: 'Midnight Black',
+        size: '9',
+        bundle: 'couple',
+        price: 104.99,
+        cart: []
+      };
+
+      /* ---------- 2. TRANSLATION DICTIONARY (BN / EN) ---------- */
+      const translations = {
+        bn: {
+          announcement: '✨ সীমিত সময়ের অফার: ২টি রিং (কাপল প্যাক) অর্ডারে অতিরিক্ত ২৫% ছাড় + ফ্রি এক্সপ্রেস শিপিং!',
+          nav_features: 'ফিচারসমূহ',
+          nav_compare: 'তুলনা',
+          nav_sizing: 'সাইজ গাইড',
+          nav_faq: 'জিজ্ঞাসা',
+          badge_stock: 'US & EU ওয়্যারহাউসে স্টক আছে',
+          pill_sleep: 'স্লিপ স্কোর',
+          pill_hr: 'হার্ট রেট',
+          pill_battery: 'ব্যাটারি লাইফ',
+          days_unit: 'দিন',
+          reviews_count: '(১,৪২০+ ভেরিফায়েড ক্রেতা)',
+          hero_title: 'AURA Smart Ring™ — ২৪/৭ স্লিপ, ফিটনেস ও হেলথ ট্র্যাকার',
+          hero_sub: 'হাতে ভারী স্মার্টওয়াচ পরা বা ব্যয়বহুল মাসিক সাবস্ক্রিপশন ছাড়াই আপনার ঘুম, হার্ট রেট, ব্লাড অক্সিজেন এবং দৈনন্দিন অ্যাক্টিভিটি ট্র্যাক করুন।',
+          bullet_1: '<strong>কোনো মাসিক ফি নেই:</strong> ১০০% ফ্রি iOS ও Android অ্যাপ—আজীবন বিনামূল্যে।',
+          bullet_2: '<strong>আল্ট্রা-থিন ২.৫ মিমি ডিজাইন:</strong> রাতে পরে ঘুমালে হাতে কোনো ভারী অনুভূতিই হবে না।',
+          bullet_3: '<strong>৭ দিনের ব্যাটারি + ফ্রি চার্জিং কেস:</strong> সাথে থাকছে ম্যাগনেটিক পোর্টেবল চার্জিং কেস।',
+          bullet_4: '<strong>5ATM ওয়াটারপ্রুফ:</strong> গোসল, সাঁতার কাটা বা জিমের সময় খোলার প্রয়োজন নেই।',
+          select_color: 'কালার বেছে নিন:',
+          select_size: 'রিং সাইজ (US):',
+          size_guide_link: '📏 ৬০ সেকেন্ডে সাইজ মাপুন',
+          select_bundle: 'প্যাক নির্বাচন করুন (বান্ডেল সেভ):',
+          bundle_1_title: '১টি স্মার্ট রিং (স্টার্টার প্যাক)',
+          bundle_1_sub: '৪০% ছাড় + ফ্রি চার্জিং কেস',
+          most_popular: 'সবচেয়ে জনপ্রিয়',
+          bundle_2_title: '২টি স্মার্ট রিং (কাপল প্যাক)',
+          bundle_2_sub: 'অতিরিক্ত ২৫% ছাড় + ফ্রি এক্সপ্রেস শিপিং',
+          cta_btn: 'অর্ডার করুন — ফ্রি শিপিং',
+          cta_btn_short: 'অর্ডার করুন',
+          trust_1: '৩০ দিনের মানি-ব্যাক',
+          trust_2: 'ফ্রি সাইজ এক্সচেঞ্জ',
+          trust_3: '৬–১০ দিনে ডেলিভারি',
+          ps_tag: 'কেন স্মার্ট রিং?',
+          ps_title: 'ভারী স্মার্টওয়াচকে বিদায় জানান, কিন্তু সব হেলথ ডেটা হাতের মুঠোয় রাখুন।',
+          ps_desc: 'কব্জিতে ভারী স্মার্টওয়াচ বেঁধে ঘুমানো যেমন অস্বস্তিকর, তেমনি দিনের বেলা ফরমাল পোশাকের সাথেও তা সবসময় মানায় না। AURA Smart Ring-এ এয়ারোস্পেস-গ্রেড স্টেইনলেস স্টিলের ভেতর বসানো হয়েছে নিখুঁত অপটিক্যাল সেন্সর। এটি নীরবে ২৪/৭ আপনার শরীরের ডেটা পর্যবেক্ষণ করে সরাসরি ফোনে সিঙ্ক করে।',
+          feat_heading: 'একটি ছোট আংটিতে সম্পূর্ণ হেলথ ল্যাব',
+          feat_sub: 'আধুনিক বায়োমেট্রিক সেন্সর ও প্রিমিয়াম ডিজাইনের সমন্বয়।',
+          f1_title: 'গভীর ঘুমের বিশ্লেষণ',
+          f1_desc: 'প্রতি রাতে আপনার Awake, REM, Light এবং Deep sleep ধাপগুলো অটোমেটিক ট্র্যাক করে, যাতে সকালে উঠেই রিকভারি স্কোর দেখতে পারেন।',
+          f2_title: '২৪/৭ হার্ট রেট ও SpO2',
+          f2_desc: 'হার্ট রেট, HRV এবং রক্তের অক্সিজেনের মাত্রা সার্বক্ষণিক নজরে রাখে, যা স্ট্রেস বা ক্লান্তি আগেই শনাক্ত করতে সাহায্য করে।',
+          f3_title: 'সহজ ফিটনেস ও স্টেপ ট্র্যাকিং',
+          f3_desc: 'দৌড়ানো, সাইক্লিং বা ইয়োগা—সব ধরনের ব্যায়ামের সময় হাঁটার ধাপ (Steps), ক্যালোরি বার্ন এবং দূরত্ব অটোমেটিক রেকর্ড করে।',
+          f4_title: 'IP68 / 5ATM ওয়াটারপ্রুফ',
+          f4_desc: 'ঘাম ও পানি প্রতিরোধী (৫০ মিটার গভীরতা পর্যন্ত)। জিম, সুইমিং পুল বা গোসলের সময় নিশ্চিন্তে ব্যবহার করুন।',
+          f5_title: 'কখনোই কোনো মাসিক ফি নেই',
+          f5_desc: 'নিজের হেলথ ডেটা দেখার জন্য কেন প্রতি মাসে $৬ গুনবেন? iOS ও Android-এ আমাদের ফ্রি অ্যাপ ডাউনলোড করুন আজীবনের জন্য।',
+          f6_title: 'পকেট-সাইজ চার্জিং কেস',
+          f6_desc: 'একবার চার্জে ৫–৭ দিন ব্যবহার করা যায়, আর সাথে থাকা ম্যাগনেটিক চার্জিং কেস থেকে পাবেন আরও ৩০ দিনের ব্যাকআপ পাওয়ার।',
+          comp_title: 'কেন আমাদের স্মার্ট রিংটি সেরা?',
+          comp_sub: 'একই ফিচার, কিন্তু দাম ৩ ভাগের ১ ভাগ—এবং কোনো মাসিক চার্জ ছাড়া।',
+          th_feature: 'ফিচার',
+          th_big: 'বড় ব্র্যান্ডের রিং',
+          th_watch: 'স্মার্টওয়াচ',
+          row_price: 'দাম',
+          row_sub: 'মাসিক অ্যাপ ফি',
+          val_free: '$0 (আজীবন ফ্রি)',
+          row_sleep: 'ঘুমের সময় আরামদায়ক',
+          val_yes_light: '✓ অত্যন্ত হালকা',
+          val_bulky: '✕ ভারী ও বিরক্তিকর',
+          row_bat: 'ব্যাটারি লাইফ',
+          val_5_7: '৫–৭ দিন',
+          val_1_2: '১–২ দিন',
+          row_case: 'পোর্টেবল চার্জিং কেস',
+          val_inc: '✓ সম্পূর্ণ ফ্রি',
+          val_sep: 'আলাদা কিনতে হয়',
+          size_tag: 'ফ্রি সাইজ এক্সচেঞ্জ গ্যারান্টি',
+          size_title: '৬০ সেকেন্ডে আপনার সঠিক সাইজ বের করুন',
+          size_desc: 'একটি কাগজের স্ট্রিপ বা সুতা আঙুলে পেঁচিয়ে মিলিমিটারে (mm) মাপ নিন এবং নিচের স্লাইডারটি ঘোরান।',
+          slider_label: 'আপনার আঙুলের পরিধি (Circumference in mm):',
+          step1_t: '১. পেঁচিয়ে নিন',
+          step1_d: 'পাতলা কাগজ বা সুতা আপনার তর্জনী, মধ্যমা বা অনামিকা আঙুলে আরামদায়কভাবে পেঁচান।',
+          step2_t: '২. দাগ দিন ও মাপুন',
+          step2_d: 'দুই প্রান্ত যেখানে মিলেছে সেখানে দাগ দিয়ে স্কেলে মিলিমিটারে (mm) দৈর্ঘ্য মাপুন।',
+          step3_t: '৩. মাঝামাঝি হলে বড়টি নিন',
+          step3_d: 'মাপ দুটি সাইজের মাঝামাঝি হলে সারাদিনের আরামের জন্য বড় সাইজটি বেছে নিন।',
+          faq_title: 'সাধারণ জিজ্ঞাসা (FAQs)',
+          q1: 'আমাকে কি সত্যিই কোনো মাসিক সাবস্ক্রিপশন ফি দিতে হবে না?',
+          a1: 'না! অন্যান্য স্মার্ট রিংয়ের মতো প্রতি মাসে $৬ চার্জ কাটা হয় না। আমাদের অ্যাপটি Apple App Store এবং Google Play Store-এ আজীবন ১০০% ফ্রি।',
+          q2: 'আমি কি এটি পরে গোসল বা সাঁতার কাটতে পারব?',
+          a2: 'হ্যাঁ। এটি IP68 / 5ATM ওয়াটারপ্রুফ, তাই হাত ধোয়া, গোসল, বৃষ্টি কিংবা সাঁতারের সময় এটি সম্পূর্ণ নিরাপদ।',
+          q3: 'আমেরিকা ও ইউরোপে ডেলিভারি হতে কত দিন সময় লাগে?',
+          a3: 'অর্ডার করার ২৪–৪৮ ঘণ্টার মধ্যে প্রসেস করা হয়। আমেরিকা, ইউকে এবং ইউরোপ জুড়ে ট্র্যাকড ডেলিভারি পৌঁছাতে সাধারণত ৬–১০ কর্মদিবস সময় লাগে।',
+          q4: 'ভুল সাইজ অর্ডার করে ফেললে কী করব?',
+          a4: 'কোনো চিন্তা নেই! ৩০ দিনের মধ্যে আমাদের ২৪/৭ সাপোর্ট টিমে যোগাযোগ করলেই আমরা কোনো ঝামেলা ছাড়াই সঠিক সাইজটি বদলে দেব।',
+          footer_copy: '© 2026 AURA Wearable Tech. সর্বস্বত্ব সংরক্ষিত। US & EU ফাস্ট ট্র্যাকড শিপিং।',
+          cart_title: 'আপনার শপিং কার্ট',
+          cart_free_ship: '🎉 অভিনন্দন! আপনি ফ্রি ট্র্যাকড এক্সপ্রেস শিপিং আনলক করেছেন।',
+          cart_subtotal: 'মোট (Subtotal)',
+          cart_checkout: 'নিরাপদে চেকআউট করুন →'
+        },
+        en: {
+          announcement: '✨ LIMITED OFFER: Save Extra 25% on Couple’s Pack (2x Rings) + Free Express Shipping!',
+          nav_features: 'Features',
+          nav_compare: 'Compare',
+          nav_sizing: 'Size Guide',
+          nav_faq: 'FAQ',
+          badge_stock: 'In Stock — US & EU Warehouses',
+          pill_sleep: 'Sleep Score',
+          pill_hr: 'Heart Rate',
+          pill_battery: 'Battery Life',
+          days_unit: 'Days',
+          reviews_count: '(1,420+ Verified Buyers)',
+          hero_title: 'AURA Smart Ring™ — 24/7 Sleep, Fitness & Health Tracker',
+          hero_sub: 'Track your sleep, heart rate, blood oxygen, and daily activity—without a bulky watch on your wrist or expensive monthly subscriptions.',
+          bullet_1: '<strong>Zero Monthly Fees:</strong> 100% free iOS & Android app—forever.',
+          bullet_2: '<strong>Ultra-Thin 2.5mm Design:</strong> Weightless comfort you won’t even feel while sleeping.',
+          bullet_3: '<strong>7-Day Battery + Free Case:</strong> Includes a sleek magnetic portable charging case.',
+          bullet_4: '<strong>5ATM Waterproof:</strong> Shower, swim, and train without taking it off.',
+          select_color: 'Select Finish:',
+          select_size: 'Ring Size (US):',
+          size_guide_link: '📏 60-Second Size Guide',
+          select_bundle: 'Bundle & Save:',
+          bundle_1_title: '1x Smart Ring (Starter Pack)',
+          bundle_1_sub: 'Save 40% + Free Charging Case',
+          most_popular: 'MOST POPULAR',
+          bundle_2_title: '2x Smart Rings (Couple’s Pack)',
+          bundle_2_sub: 'Save Extra 25% + Free Express Shipping',
+          cta_btn: 'ADD TO CART — FREE SHIPPING',
+          cta_btn_short: 'Add to Cart',
+          trust_1: '30-Day Money-Back',
+          trust_2: 'Free Size Exchange',
+          trust_3: '6–10 Day Delivery',
+          ps_tag: 'Why Smart Ring?',
+          ps_title: 'Ditch the Bulky Smartwatch. Keep All the Data.',
+          ps_desc: 'Sleeping with a heavy smartwatch strapped to your wrist is uncomfortable—and it clashes with formal outfits. AURA Smart Ring packs precision optical sensors inside aerospace-grade stainless steel, quietly syncing 24/7 health insights to your phone.',
+          feat_heading: 'A Complete Health Lab on Your Finger',
+          feat_sub: 'Precision biometric sensors wrapped in minimalist luxury.',
+          f1_title: 'Deep Sleep Analysis',
+          f1_desc: 'Automatically tracks Awake, REM, Light, and Deep sleep stages every night so you wake up knowing your exact recovery score.',
+          f2_title: '24/7 Heart Rate & SpO2',
+          f2_desc: 'Continuously monitors resting heart rate, HRV, and blood oxygen levels to detect stress or fatigue early.',
+          f3_title: 'Effortless Fitness Tracking',
+          f3_desc: 'Automatically logs steps, calories burned, distance, and workout modes—from running and cycling to yoga.',
+          f4_title: 'IP68 / 5ATM Waterproof',
+          f4_desc: 'Sweat-proof and water-resistant up to 50 meters. Wear it safely in the shower, pool, or gym.',
+          f5_title: 'Zero Monthly Fees, Ever',
+          f5_desc: 'Why pay $6/month just to read your own health data? Download our free app on iOS & Android and unlock every metric for life.',
+          f6_title: 'Pocket Charging Case',
+          f6_desc: 'Enjoy 5–7 days on a single charge, plus up to 30 days of backup power inside the included magnetic charging case.',
+          comp_title: 'Why Choose AURA Smart Ring?',
+          comp_sub: 'Same clinical-grade tracking at a fraction of the price—with zero subscriptions.',
+          th_feature: 'Feature',
+          th_big: 'Big-Name Rings',
+          th_watch: 'Smartwatches',
+          row_price: 'Price',
+          row_sub: 'Monthly App Fee',
+          val_free: '$0 (Free Forever)',
+          row_sleep: 'Sleep Comfort',
+          val_yes_light: '✓ Ultra-Light',
+          val_bulky: '✕ Bulky & Heavy',
+          row_bat: 'Battery Life',
+          val_5_7: '5–7 Days',
+          val_1_2: '1–2 Days',
+          row_case: 'Portable Charging Case',
+          val_inc: '✓ Included Free',
+          val_sep: 'Sold Separately',
+          size_tag: 'Free Size Exchange Guarantee',
+          size_title: 'Find Your Perfect Fit in 60 Seconds',
+          size_desc: 'Wrap a strip of paper around your finger, measure the length in mm, and slide below.',
+          slider_label: 'Your Finger Circumference (mm):',
+          step1_t: '1. Wrap',
+          step1_d: 'Wrap a thin strip of paper snugly around your index, middle, or ring finger.',
+          step2_t: '2. Mark & Measure',
+          step2_d: 'Mark where the paper overlaps and measure the length in millimeters (mm) with a ruler.',
+          step3_t: '3. Between Sizes?',
+          step3_d: 'If you are between two sizes, we recommend sizing up for all-day comfort.',
+          faq_title: 'Frequently Asked Questions',
+          q1: 'Do I really pay zero monthly subscription fees?',
+          a1: 'Yes! Unlike $300+ rings that charge $6/month, our companion app is 100% free forever on iOS and Android.',
+          q2: 'Can I shower or swim with it?',
+          a2: 'Absolutely. It is rated IP68 / 5ATM waterproof, making it completely safe for showering, rain, and swimming.',
+          q3: 'How long does US & Europe shipping take?',
+          a3: 'Orders ship within 24–48 hours. Standard tracked delivery takes 6–10 business days across the US, UK, and EU.',
+          q4: 'What if I order the wrong size?',
+          a4: 'No stress! Contact our 24/7 support team within 30 days for a free, hassle-free size exchange.',
+          footer_copy: '© 2026 AURA Wearable Tech. All rights reserved. Fast Tracked US & EU Shipping.',
+          cart_title: 'Your Shopping Cart',
+          cart_free_ship: '🎉 Congrats! You unlocked Free Tracked Express Shipping.',
+          cart_subtotal: 'Subtotal',
+          cart_checkout: 'Proceed to Secure Checkout →'
+        }
+      };
+
+      /* ---------- 3. LANGUAGE SWITCHER ---------- */
+      const langToggle = document.getElementById('langToggle');
+      function applyLanguage(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        const dict = translations[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.innerHTML = dict[key];
+          }
+        });
+        updateStickyLabel();
+        renderCart();
+      }
+      langToggle.addEventListener('click', () => {
+        applyLanguage(state.lang === 'bn' ? 'en' : 'bn');
+      });
+
+      /* ---------- 4. DYNAMIC RING COLOR SWITCHER ---------- */
+      const colorPalettes = {
+        'Midnight Black': {
+          o1: '#334155', o2: '#0F172A', o3: '#475569', o4: '#020617',
+          i1: '#0F172A', i2: '#1E293B', i3: '#020617',
+          glow: 'from-emerald-500/20'
+        },
+        'Titanium Silver': {
+          o1: '#F8FAFC', o2: '#94A3B8', o3: '#E2E8F0', o4: '#475569',
+          i1: '#64748B', i2: '#CBD5E1', i3: '#334155',
+          glow: 'from-cyan-400/25'
+        },
+        'Champagne Gold': {
+          o1: '#FEF08A', o2: '#CA8A04', o3: '#FDE047', o4: '#854D0E',
+          i1: '#713F12', i2: '#D4AF37', i3: '#422006',
+          glow: 'from-amber-400/25'
+        }
+      };
+
+      const selectedColorName = document.getElementById('selectedColorName');
+      document.querySelectorAll('.color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.color-btn').forEach(b => {
+            b.classList.remove('ring-2', 'ring-emerald-400', 'ring-offset-2', 'ring-offset-obsidian');
+            b.classList.add('ring-1', 'ring-white/20');
+          });
+          btn.classList.remove('ring-1', 'ring-white/20');
+          btn.classList.add('ring-2', 'ring-emerald-400', 'ring-offset-2', 'ring-offset-obsidian');
+
+          const color = btn.getAttribute('data-color');
+          state.color = color;
+          selectedColorName.textContent = color;
+
+          // Update SVG Metallic Gradients smoothly
+          const p = colorPalettes[color];
+          document.getElementById('stopOuter1').setAttribute('stop-color', p.o1);
+          document.getElementById('stopOuter2').setAttribute('stop-color', p.o2);
+          document.getElementById('stopOuter3').setAttribute('stop-color', p.o3);
+          document.getElementById('stopOuter4').setAttribute('stop-color', p.o4);
+          document.getElementById('stopInner1').setAttribute('stop-color', p.i1);
+          document.getElementById('stopInner2').setAttribute('stop-color', p.i2);
+          document.getElementById('stopInner3').setAttribute('stop-color', p.i3);
+        });
+      });
+
+      /* ---------- 5. SIZE SELECTOR ---------- */
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.size-btn').forEach(b => {
+            b.className = 'size-btn py-2.5 rounded-xl text-sm font-semibold border border-white/10 bg-white/5 hover:border-emerald-400/60 transition cursor-pointer';
+          });
+          btn.className = 'size-btn py-2.5 rounded-xl text-sm font-semibold border-2 border-emerald-400 bg-emerald-500/15 text-emerald-300 transition cursor-pointer';
+          state.size = btn.getAttribute('data-size');
+        });
+      });
+
+      /* ---------- 6. BUNDLE SELECTOR ---------- */
+      const ctaPrice = document.getElementById('ctaPrice');
+      const stickyPrice = document.getElementById('stickyPrice');
+      const stickyPackLabel = document.getElementById('stickyPackLabel');
+
+      function updateStickyLabel() {
+        if (state.bundle === 'couple') {
+          stickyPackLabel.textContent = state.lang === 'bn' ? 'কাপল প্যাক (২টি রিং)' : 'Couple’s Pack (2x Rings)';
+        } else {
+          stickyPackLabel.textContent = state.lang === 'bn' ? 'স্টার্টার প্যাক (১টি রিং)' : 'Starter Pack (1x Ring)';
+        }
+      }
+
+      document.querySelectorAll('.bundle-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.bundle-card').forEach(c => {
+            c.classList.remove('border-2', 'border-emerald-400', 'bg-emerald-500/10');
+            c.classList.add('border', 'border-white/15', 'bg-white/5');
+          });
+          card.classList.remove('border', 'border-white/15', 'bg-white/5');
+          card.classList.add('border-2', 'border-emerald-400', 'bg-emerald-500/10');
+
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+
+          state.bundle = card.getAttribute('data-bundle');
+          state.price = parseFloat(card.getAttribute('data-price'));
+          ctaPrice.textContent = `$${state.price.toFixed(2)}`;
+          stickyPrice.textContent = `$${state.price.toFixed(2)}`;
+          updateStickyLabel();
+        });
+      });
+
+      /* ---------- 7. INTERACTIVE RING SIZE CALCULATOR ---------- */
+      const mmSlider = document.getElementById('mmSlider');
+      const mmValue = document.getElementById('mmValue');
+      const recommendedSize = document.getElementById('recommendedSize');
+
+      const sizeTable = [
+        { us: 7, eu: 54, maxMm: 55.6 },
+        { us: 8, eu: 57, maxMm: 58.2 },
+        { us: 9, eu: 59.5, maxMm: 60.8 },
+        { us: 10, eu: 62, maxMm: 63.3 },
+        { us: 11, eu: 64.5, maxMm: 65.9 },
+        { us: 12, eu: 67, maxMm: 68.4 },
+        { us: 13, eu: 69.5, maxMm: 99 }
+      ];
+
+      mmSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        mmValue.textContent = `${val.toFixed(1)} mm`;
+        const match = sizeTable.find(row => val <= row.maxMm) || sizeTable[sizeTable.length - 1];
+        recommendedSize.textContent = `US Size ${match.us} (EU ${match.eu})`;
+      });
+
+      /* ---------- 8. FAQ ACCORDION ---------- */
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          // Close others for clean UX
+          document.querySelectorAll('.faq-item').forEach(i => {
+            i.setAttribute('data-open', 'false');
+            i.querySelector('.faq-icon').classList.remove('rotate-45');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            btn.querySelector('.faq-icon').classList.add('rotate-45');
+          }
+        });
+      });
+
+      /* ---------- 9. SLIDE-OVER SHOPPING CART ---------- */
+      const cartOverlay = document.getElementById('cartOverlay');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartSubtotalEl = document.getElementById('cartSubtotal');
+      const cartBadge = document.getElementById('cartBadge');
+
+      function openCart() {
+        cartOverlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          cartOverlay.classList.remove('opacity-0');
+          cartDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCart() {
+        cartOverlay.classList.add('opacity-0');
+        cartDrawer.classList.add('translate-x-full');
+        setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toastModal');
+        document.getElementById('toastText').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+
+      function renderCart() {
+        const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        if (totalQty > 0) {
+          cartBadge.textContent = totalQty;
+          cartBadge.classList.remove('hidden');
+        } else {
+          cartBadge.classList.add('hidden');
+        }
+
+        if (state.cart.length === 0) {
+          const emptyMsg = state.lang === 'bn' ? 'আপনার কার্ট বর্তমানে খালি।' : 'Your cart is currently empty.';
+          cartItemsEl.innerHTML = `<div class="text-center py-14 text-slate-400 text-sm">${emptyMsg}</div>`;
+          cartSubtotalEl.textContent = '$0.00';
+          return;
+        }
+
+        let subtotal = 0;
+        cartItemsEl.innerHTML = state.cart.map((item, idx) => {
+          subtotal += item.price * item.qty;
+          const packTitle = item.bundle === 'couple'
+            ? (state.lang === 'bn' ? '২টি স্মার্ট রিং (কাপল প্যাক)' : '2x Smart Rings (Couple’s Pack)')
+            : (state.lang === 'bn' ? '১টি স্মার্ট রিং (স্টার্টার প্যাক)' : '1x Smart Ring (Starter Pack)');
+          return `
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-white text-sm">${packTitle}</div>
+                <div class="text-xs text-slate-400 mt-0.5">${item.color} • US Size ${item.size}</div>
+                <div class="font-display font-bold text-emerald-400 mt-1">$${(item.price * item.qty).toFixed(2)}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-idx="${idx}" data-act="dec" class="cart-qty-btn w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm cursor-pointer">−</button>
+                <span class="font-display text-sm font-semibold w-5 text-center">${item.qty}</span>
+                <button type="button" data-idx="${idx}" data-act="inc" class="cart-qty-btn w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm cursor-pointer">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+        // Bind quantity buttons
+        cartItemsEl.querySelectorAll('.cart-qty-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-idx'), 10);
+            const act = btn.getAttribute('data-act');
+            if (act === 'inc') state.cart[idx].qty += 1;
+            else {
+              state.cart[idx].qty -= 1;
+              if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            }
+            renderCart();
+          });
+        });
+      }
+
+      function addCurrentSelectionToCart() {
+        const existing = state.cart.find(
+          i => i.color === state.color && i.size === state.size && i.bundle === state.bundle
+        );
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            color: state.color,
+            size: state.size,
+            bundle: state.bundle,
+            price: state.price,
+            qty: 1
+          });
+        }
+        renderCart();
+        openCart();
+      }
+
+      document.getElementById('addToCartBtn').addEventListener('click', addCurrentSelectionToCart);
+      document.getElementById('stickyAddBtn').addEventListener('click', addCurrentSelectionToCart);
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartOverlay.addEventListener('click', (e) => {
+        if (e.target === cartOverlay) closeCart();
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (state.cart.length === 0) {
+          showToast(state.lang === 'bn' ? 'প্রথমে কার্টে প্রোডাক্ট যোগ করুন!' : 'Please add an item to your cart first!');
+          return;
+        }
+        closeCart();
+        showToast(state.lang === 'bn'
+          ? '✅ চেকআউট রেডি! এখানে আপনার Shopify / Stripe চেকআউট লিংক যুক্ত করুন।'
+          : '✅ Ready for checkout! Connect your Shopify or Stripe checkout URL here.');
+      });
+
+      /* ---------- 10. SCROLL REVEAL & MOBILE STICKY BAR ---------- */
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      const mobileStickyBar = document.getElementById('mobileStickyBar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 520) {
+          mobileStickyBar.classList.remove('translate-y-full');
+        } else {
+          mobileStickyBar.classList.add('translate-y-full');
+        }
+      }, { passive: true });
+
+      // Initial render
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
